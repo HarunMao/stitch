@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Somali Essentials - Storefront</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#390c00",
+                        "outline": "#727687",
+                        "surface-dim": "#d8dadd",
+                        "on-primary-fixed": "#001849",
+                        "surface-container-high": "#e6e8eb",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#ffdbd0",
+                        "tertiary-container": "#cc4204",
+                        "inverse-surface": "#2d3133",
+                        "secondary-fixed-dim": "#b3c5ff",
+                        "inverse-on-surface": "#eff1f4",
+                        "surface-container": "#eceef1",
+                        "inverse-primary": "#b3c5ff",
+                        "surface-container-highest": "#e0e3e6",
+                        "primary-container": "#0066ff",
+                        "background": "#f7f9fc",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#284386",
+                        "on-secondary-container": "#294487",
+                        "primary-fixed": "#dae1ff",
+                        "on-surface": "#191c1e",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c2c6d8",
+                        "surface-bright": "#f7f9fc",
+                        "surface": "#f7f9fc",
+                        "error-container": "#ffdad6",
+                        "secondary": "#425ca0",
+                        "primary": "#0050cb",
+                        "tertiary-fixed-dim": "#ffb59d",
+                        "on-background": "#191c1e",
+                        "on-surface-variant": "#424656",
+                        "surface-variant": "#e0e3e6",
+                        "surface-container-low": "#f2f4f7",
+                        "on-primary-container": "#f8f7ff",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#001849",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "secondary-container": "#9bb4fe",
+                        "on-tertiary-fixed-variant": "#832600",
+                        "surface-tint": "#0054d6",
+                        "on-tertiary-container": "#fff6f4",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#dae1ff",
+                        "tertiary": "#a33200",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+        }
+        h1, h2, h3, .headline {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 text-blue-600">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+</div>
+<span class="text-xl font-black text-slate-900 dark:text-slate-50 tracking-tight">Somali Essentials</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-500 dark:text-slate-400 hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="text-slate-500 dark:text-slate-400 hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-5xl mx-auto">
+<!-- Brand Hero Section -->
+<section class="mb-12">
+<div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col md:flex-row items-center gap-8 shadow-none border-none">
+<div class="w-24 h-24 md:w-32 md:h-32 rounded-xl overflow-hidden bg-surface-container-high flex-shrink-0">
+<img alt="Somali Essentials Logo" class="w-full h-full object-cover" data-alt="Minimalist gold and white circular logo with elegant Arabic calligraphy patterns on a soft beige background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKTQp4q6tm-wmye8aL2uP4iov4-cJEOmTl0eSlotTMeq7mnwdKAc-PdBWB62xNKSL9UXWJqwyUVgp9qz-4N1v2cms6KKDP9Qogz76dsvwLpn_VWH0u-qjkVDJ-INwq8CNTG-sSXu17bj1MWN-V7N3ikFYvdy_NTWUE1Q80l156FCMO1-nIeX8i-V6ncIE7Li3z5anPy9eq0tFihi7DhIKiHW_RJkb-luESo-J3FS0kQanMkJFYTywQx--X27B9qw9ZWawuDKSGQpU"/>
+</div>
+<div class="text-center md:text-left">
+<h1 class="text-3xl font-extrabold text-on-surface mb-2 tracking-tight">Somali Essentials</h1>
+<p class="text-on-surface-variant text-base leading-relaxed max-w-xl">
+                        Curating the finest Frankincense, traditional Uunsi, and authentic artisanal goods. Bringing the timeless scents of East Africa directly to your home.
+                    </p>
+<div class="mt-4 flex flex-wrap justify-center md:justify-start gap-2">
+<span class="px-4 py-1.5 bg-surface-container-highest rounded-full text-sm font-medium text-on-surface-variant">Natural</span>
+<span class="px-4 py-1.5 bg-surface-container-highest rounded-full text-sm font-medium text-on-surface-variant">Handcrafted</span>
+<span class="px-4 py-1.5 bg-surface-container-highest rounded-full text-sm font-medium text-on-surface-variant">Global Shipping</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Category Filter (Chips) -->
+<div class="flex gap-3 overflow-x-auto pb-6 no-scrollbar">
+<button class="whitespace-nowrap px-6 py-2.5 bg-primary text-on-primary rounded-full font-semibold text-sm transition-all duration-200">All Products</button>
+<button class="whitespace-nowrap px-6 py-2.5 bg-surface-container-highest text-on-surface-variant hover:bg-surface-variant rounded-full font-medium text-sm transition-all duration-200">Incense</button>
+<button class="whitespace-nowrap px-6 py-2.5 bg-surface-container-highest text-on-surface-variant hover:bg-surface-variant rounded-full font-medium text-sm transition-all duration-200">Oils</button>
+<button class="whitespace-nowrap px-6 py-2.5 bg-surface-container-highest text-on-surface-variant hover:bg-surface-variant rounded-full font-medium text-sm transition-all duration-200">Artisanal</button>
+<button class="whitespace-nowrap px-6 py-2.5 bg-surface-container-highest text-on-surface-variant hover:bg-surface-variant rounded-full font-medium text-sm transition-all duration-200">Gift Sets</button>
+</div>
+<!-- Product Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Product Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden group transition-all duration-300">
+<div class="aspect-square w-full bg-surface-container-low overflow-hidden relative">
+<img alt="Pure Frankincense" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Macro photo of golden amber-colored resin tears of frankincense in a small wooden bowl on a neutral linen surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlDJl4UrH4pfS-eUtgKeExzRfSMZwbXS1aw4uszc8KSeMcjkAEyEYoonH-zQH3-svvFmb-NjAhpdOxR0q2mPvFtplZgSd4jwdO2LtPwtnb0qSWvW8TCPtFfn6ROwH-fHk_EKhg8VEMLTwkRGnDX6E4-_mclL6we3by3sB_YPTQ3t4Y4ePdUyFZX1h1JfHvDuZYP_Jd3tjYBNJBq6zMDEa8iXJsMTc5wvHlMTp7Yh2JefMUkVeeQghIr53VGa0XHTOoQYEQNN8iHsc"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-on-surface">Pure Frankincense</h3>
+<span class="text-primary font-bold text-lg">$24.00</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">High-grade resins from the Puntland region, known for deep earthy notes.</p>
+<button class="w-full h-14 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="chat">chat</span>
+                        Order on WhatsApp
+                    </button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden group transition-all duration-300">
+<div class="aspect-square w-full bg-surface-container-low overflow-hidden relative">
+<img alt="Traditional Burner" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Handcrafted white ceramic incense burner with traditional geometric cutouts, soft smoke rising in a serene interior setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgr6t7hC19Px5kH6njz3HRa0E5NFDxc4taFdcTacDi3gPf8AbqglcWcDSK8ZZPRO6-trWLumcoH_av_PwyL5rwddEc4HdWALp_MGRUvs6_Dx6j8WX5A-HhTWmt4eabFsbq4SSU18mER0wx2iGAZteWsZ-MlXNnYxvJPUIpJp3JgRdn9_eZ1MJa4iQ2ey1mhIcltpXqpU2P5yiHCMs2mqpXGRishgH368G61cPEfc0rX1ZwxuGYv2w6ehxRalttCD3rS7_DSDPMaJU"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-on-surface">Clay Burner</h3>
+<span class="text-primary font-bold text-lg">$35.00</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Artisanal hand-carved clay Dabqaad, essential for authentic incense burning.</p>
+<button class="w-full h-14 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="chat">chat</span>
+                        Order on WhatsApp
+                    </button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden group transition-all duration-300">
+<div class="aspect-square w-full bg-surface-container-low overflow-hidden relative">
+<img alt="Luxury Uunsi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close up of dark rich Uunsi incense chips infused with oils in a decorative glass jar, warm moody lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWQR-gZs_kuEoWxHZZFhRpL_y6bgQZDPW3jFGXf3stvc0jLwrkx5JVZ4kmQdO9m62oyIQRmrGDUzCicrG0VgWZzcbLR9IZpyylwY-6q8Yn1HvkYQlWRs7DoBq8SP6vtNBCFOJP6DeP2ULK-D3AxqNAMMjK7iGHhf3CnU1aNzehs6yUNdCaT0n2qAsMh-xlzJYojOz5PqNoVHN1zq4-EoOn9z-dnMv0a8FOpk9uBqIKniGYaj4jg8Jv0nGI0S77L_kN7hxFu-73h9E"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-on-surface">Luxury Uunsi</h3>
+<span class="text-primary font-bold text-lg">$42.00</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Specially blended aromatic wood chips with sugar and essential floral oils.</p>
+<button class="w-full h-14 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="chat">chat</span>
+                        Order on WhatsApp
+                    </button>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden group transition-all duration-300">
+<div class="aspect-square w-full bg-surface-container-low overflow-hidden relative">
+<img alt="Somali Coffee Blend" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Traditional coffee beans and spices like cardamom and ginger on a rustic wooden platter with a copper pot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7XQF0di4maSQXxaJJTuPZS7ZJyWcM94ALPIeh_TMPgFIOJBDFxRKqhkuAoyRLxFfoIHvK3_PdGAu4znSq0QcTvOjHMHuQxx2u8gjwe_reAism6T6HFpBR9OqRycejbu2E-_2GM6odNhJpuzWtjvUEC5BhN_P1Tq7jPyQt39FaJDaUAXx5AzMaGOvq675VHOktu7TRXTkPqTXFplYwWsZEACteQIcxrei3hCRn135STq7_w6Fzqyk_821Y7GjuRL9zGeKsyOhnWWI"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-on-surface">Spiced Coffee</h3>
+<span class="text-primary font-bold text-lg">$18.00</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Qahwa blend with cardamom, ginger, and cinnamon for a traditional taste.</p>
+<button class="w-full h-14 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="chat">chat</span>
+                        Order on WhatsApp
+                    </button>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden group transition-all duration-300">
+<div class="aspect-square w-full bg-surface-container-low overflow-hidden relative">
+<img alt="Handwoven Basket" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Artisanal handwoven colorful grass basket with intricate traditional patterns, isolated on a clean white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZedesteVvwyO6ogHs2R_dM1qO7f64pgA5aOAj65iQAkqtrxa_q0s5e651bPGvpcxWnTuGXMI8NEf3Kqo5JZolkvM_yMNHwjbioHUhT0xhboaaHs1wxFDXNA1lRLB2rylPAClUHjJQGV3Unn_GmRC5wqUFnZ-RYq-1iZHTWxilQEjZ2LvwEGlXekfMipiD35Gkb5soTWZ4LRIjrvO8NdRdbvSA5nXQp4H44D0vXMZtiDxuYTsL_QIf_47qAOBXjfJxVT-IfoVkORk"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-on-surface">Handwoven Basket</h3>
+<span class="text-primary font-bold text-lg">$28.00</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Authentic hand-weaved decorative baskets using natural desert grasses.</p>
+<button class="w-full h-14 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="chat">chat</span>
+                        Order on WhatsApp
+                    </button>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden group transition-all duration-300">
+<div class="aspect-square w-full bg-surface-container-low overflow-hidden relative">
+<img alt="Organic Sesame Oil" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Glass bottle of golden sesame oil with seeds scattered around on a dark slate background, professional product lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeFi1tLBwcwU2Hw_NvuMZnUzvp0DBlKNnAiPuEs9Azlt6TCYwsnR9Nfqsld2wyoLM2M-rjhbxKvgY5SkSs6B9OQa9O3ujXgkwBtFZNzzDByOlfMs9le6Y3g2sjcv749mLqyGfMD2O9cgk2cPyeg3FTvSqaNZNPI52AEBNQBujL-vhUn27C2m6NINcZDFme53kbOY--SVIAyTNv-N_7sdJeNUshtXQlkAwDytWGnee3Vuck1myxU5AMm6Spe3i_HB97k4y7evJqWU8"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-on-surface">Cold Pressed Oil</h3>
+<span class="text-primary font-bold text-lg">$15.00</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Pure sesame oil, cold-pressed to retain its natural nutty flavor and nutrients.</p>
+<button class="w-full h-14 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="chat">chat</span>
+                        Order on WhatsApp
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-2 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-t-3xl z-50 shadow-[0px_12px_32px_rgba(25,28,30,0.06)]">
+<a class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-2xl px-4 py-2 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Store</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-2 hover:text-blue-500 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-2 hover:text-blue-500 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Products</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-2 hover:text-blue-500 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Settings</span>
+</a>
+</nav>
+</body></html>
