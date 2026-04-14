@@ -1,260 +1,872 @@
 <!DOCTYPE html>
-
-<html class="light" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Seller Dashboard</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            "colors": {
-                "on-tertiary-fixed": "#390c00",
-                "outline": "#727687",
-                "surface-dim": "#d8dadd",
-                "on-primary-fixed": "#001849",
-                "surface-container-high": "#e6e8eb",
-                "surface-container-lowest": "#ffffff",
-                "tertiary-fixed": "#ffdbd0",
-                "tertiary-container": "#cc4204",
-                "inverse-surface": "#2d3133",
-                "secondary-fixed-dim": "#b3c5ff",
-                "inverse-on-surface": "#eff1f4",
-                "surface-container": "#eceef1",
-                "inverse-primary": "#b3c5ff",
-                "surface-container-highest": "#e0e3e6",
-                "primary-container": "#0066ff",
-                "background": "#f7f9fc",
-                "error": "#ba1a1a",
-                "on-secondary-fixed-variant": "#284386",
-                "on-secondary-container": "#294487",
-                "primary-fixed": "#dae1ff",
-                "on-surface": "#191c1e",
-                "on-secondary": "#ffffff",
-                "on-primary-fixed-variant": "#003fa4",
-                "on-primary": "#ffffff",
-                "outline-variant": "#c2c6d8",
-                "surface-bright": "#f7f9fc",
-                "surface": "#f7f9fc",
-                "error-container": "#ffdad6",
-                "secondary": "#425ca0",
-                "primary": "#0050cb",
-                "tertiary-fixed-dim": "#ffb59d",
-                "on-background": "#191c1e",
-                "on-surface-variant": "#424656",
-                "surface-variant": "#e0e3e6",
-                "surface-container-low": "#f2f4f7",
-                "on-primary-container": "#f8f7ff",
-                "on-error": "#ffffff",
-                "on-secondary-fixed": "#001849",
-                "primary-fixed-dim": "#b3c5ff",
-                "secondary-container": "#9bb4fe",
-                "on-tertiary-fixed-variant": "#832600",
-                "surface-tint": "#0054d6",
-                "on-tertiary-container": "#fff6f4",
-                "on-error-container": "#93000a",
-                "secondary-fixed": "#dae1ff",
-                "tertiary": "#a33200",
-                "on-tertiary": "#ffffff"
-            },
-            "borderRadius": {
-                "DEFAULT": "0.25rem",
-                "lg": "0.5rem",
-                "xl": "0.75rem",
-                "full": "9999px"
-            },
-            "fontFamily": {
-                "headline": ["Manrope"],
-                "body": ["Inter"],
-                "label": ["Inter"]
-            }
-          },
-        },
-      }
-    </script>
-<style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Stitch — Seller Dashboard</title>
+    <meta name="description" content="Manage your Stitch store products, track inventory, and configure settings."/>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        :root {
+            --primary: #0050cb;
+            --primary-container: #0066ff;
+            --on-primary: #ffffff;
+            --background: #f7f9fc;
+            --surface-container-low: #f2f4f7;
+            --surface-container-lowest: #ffffff;
+            --surface-container-high: #e6e8eb;
+            --surface-container-highest: #e0e3e6;
+            --on-surface: #191c1e;
+            --on-surface-variant: #424656;
+            --outline-variant: #c2c6d8;
+            --error: #ba1a1a;
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f7f9fc;
+            background-color: var(--background);
+            color: var(--on-surface);
+            min-height: 100dvh;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 100px;
         }
-        .editorial-gradient {
-            background: linear-gradient(135deg, #0050cb 0%, #0066ff 100%);
+
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
         }
-        .shadow-tinted {
-            box-shadow: 0px 12px 32px rgba(25, 28, 30, 0.06);
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            height: 64px;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .header-brand a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .header-logo { color: var(--primary); }
+
+        .header-title {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .preview-btn {
+            padding: 8px 20px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-container));
+            color: white;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .preview-btn:hover { opacity: 0.9; }
+        .preview-btn:active { transform: scale(0.97); }
+
+        .header-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--on-surface-variant);
+            padding: 4px;
+        }
+
+        /* Main */
+        main {
+            padding: 88px 24px 32px;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        /* Summary Card */
+        .summary-card {
+            background: var(--surface-container-lowest);
+            padding: 32px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 32px;
+            box-shadow: 0 4px 16px rgba(25, 28, 30, 0.04);
+        }
+
+        .summary-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--on-surface-variant);
+            margin-bottom: 4px;
+        }
+
+        .summary-value {
+            font-family: 'Manrope', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .summary-trend {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .summary-bg-icon {
+            position: absolute;
+            right: -8px;
+            bottom: -8px;
+            font-size: 120px;
+            opacity: 0.04;
+            font-variation-settings: 'FILL' 1;
+            color: var(--on-surface);
+        }
+
+        /* Products Section */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .section-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--surface-container-highest);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--on-surface-variant);
+            transition: background 0.2s;
+        }
+
+        .icon-btn:hover { background: var(--surface-container-high); }
+
+        /* Search Bar */
+        .search-bar {
+            display: none;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .search-bar.open { display: block; }
+
+        .search-bar input {
+            width: 100%;
+            height: 48px;
+            padding: 0 44px 0 16px;
+            background: var(--surface-container-lowest);
+            border: none;
+            border-radius: 14px;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            color: var(--on-surface);
+            outline: none;
+            box-shadow: inset 0 0 0 1px rgba(194, 198, 216, 0.2);
+        }
+
+        .search-bar input:focus {
+            box-shadow: inset 0 0 0 2px var(--primary);
+        }
+
+        .search-bar input::placeholder { color: var(--outline-variant); }
+
+        .search-bar button {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--on-surface-variant);
+        }
+
+        /* Product List */
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .product-item {
+            background: var(--surface-container-low);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: transform 0.2s;
+            animation: fadeUp 0.4s ease-out both;
+        }
+
+        .product-item:nth-child(2) { animation-delay: 0.05s; }
+        .product-item:nth-child(3) { animation-delay: 0.1s; }
+
+        .product-item:hover { transform: translateY(-2px); }
+
+        .product-thumb {
+            width: 72px;
+            height: 72px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--surface-container-highest);
+            flex-shrink: 0;
+        }
+
+        .product-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        .product-name {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-price {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 14px;
+            margin-top: 2px;
+        }
+
+        .product-stock {
+            font-size: 12px;
+            color: var(--on-surface-variant);
+            margin-top: 2px;
+        }
+
+        .product-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .product-action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 8px;
+            color: var(--on-surface-variant);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+        }
+
+        .product-action-btn:hover { background: rgba(0,0,0,0.04); }
+        .product-action-btn.edit:hover { color: var(--primary); }
+        .product-action-btn.delete:hover { color: var(--error); }
+
+        /* Settings Section */
+        .settings-section {
+            margin-top: 48px;
+            margin-bottom: 32px;
+        }
+
+        .settings-card {
+            background: var(--surface-container-high);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 0;
+        }
+
+        .setting-row + .setting-row {
+            margin-top: 16px;
+        }
+
+        .setting-label h3 {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .setting-label p {
+            font-size: 12px;
+            color: var(--on-surface-variant);
+            margin-top: 2px;
+        }
+
+        .setting-input {
+            background: var(--surface-container-lowest);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 16px;
+            padding-left: 40px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: var(--on-surface);
+            outline: none;
+            width: 220px;
+            transition: box-shadow 0.2s;
+        }
+
+        .setting-input:focus {
+            box-shadow: inset 0 0 0 2px var(--primary);
+        }
+
+        .setting-input-wrap {
+            position: relative;
+        }
+
+        .setting-input-wrap .material-symbols-outlined {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--on-surface-variant);
+            font-size: 20px;
+        }
+
+        /* Toggle */
+        .toggle {
+            position: relative;
+            width: 48px;
+            height: 28px;
+            flex-shrink: 0;
+        }
+
+        .toggle input { opacity: 0; width: 0; height: 0; }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--surface-container-highest);
+            border-radius: 9999px;
+            transition: background 0.3s;
+        }
+
+        .toggle-slider::before {
+            content: '';
+            position: absolute;
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+        }
+
+        .toggle input:checked + .toggle-slider {
+            background: var(--primary);
+        }
+
+        .toggle input:checked + .toggle-slider::before {
+            transform: translateX(20px);
+        }
+
+        /* FAB */
+        .fab {
+            position: fixed;
+            bottom: 96px;
+            right: 24px;
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-container));
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0, 80, 203, 0.3);
+            z-index: 40;
+            transition: transform 0.2s, box-shadow 0.3s;
+            text-decoration: none;
+        }
+
+        .fab:hover { box-shadow: 0 12px 32px rgba(0, 80, 203, 0.4); }
+        .fab:active { transform: scale(0.9); }
+
+        /* Delete Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .modal-overlay.open { display: flex; }
+
+        .modal {
+            background: var(--surface-container-lowest);
+            border-radius: 24px;
+            padding: 32px;
+            max-width: 360px;
+            width: 100%;
+            text-align: center;
+            animation: fadeUp 0.3s ease-out;
+        }
+
+        .modal h3 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .modal p {
+            font-size: 14px;
+            color: var(--on-surface-variant);
+            margin-bottom: 24px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .modal-cancel {
+            flex: 1;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--surface-container-high);
+            border: none;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--on-surface-variant);
+            cursor: pointer;
+        }
+
+        .modal-delete {
+            flex: 1;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--error);
+            border: none;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--on-surface);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 100;
+            opacity: 0;
+            transition: all 0.3s;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 8px 16px 24px;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px 24px 0 0;
+            z-index: 50;
+            box-shadow: 0 -4px 24px rgba(25, 28, 30, 0.04);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--on-surface-variant);
+            transition: all 0.2s;
+            gap: 2px;
+        }
+
+        .nav-item:active { transform: scale(0.9); }
+
+        .nav-item.active {
+            background: rgba(0, 80, 203, 0.08);
+            color: var(--primary);
+        }
+
+        .nav-item span.nav-label {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
-<style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
-  </style>
-  </head>
-<body class="bg-background text-on-surface antialiased mb-24">
-<!-- TopAppBar -->
-<header class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 w-full">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-blue-600 dark:text-blue-400">storefront</span>
-<span class="text-xl font-black text-slate-900 dark:text-slate-50 font-headline">Storefront</span>
-</div>
-<div class="flex items-center gap-4">
-<button class="bg-primary text-on-primary px-4 py-2 rounded-xl text-sm font-semibold editorial-gradient active:scale-95 duration-200">
-                Preview Store
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="top-header">
+        <div class="header-brand">
+            <a href="index.html">
+                <span class="material-symbols-outlined header-logo" style="font-variation-settings:'FILL' 1;">storefront</span>
+                <span class="header-title">Stitch</span>
+            </a>
+        </div>
+        <div class="header-actions">
+            <a class="preview-btn" href="storefront.html" id="preview-store-btn">Preview Store</a>
+            <button onclick="location.href='settings.html'" title="Account">
+                <span class="material-symbols-outlined">account_circle</span>
             </button>
-<span class="material-symbols-outlined text-slate-500 dark:text-slate-400">account_circle</span>
-</div>
-</header>
-<main class="pt-24 px-6 max-w-lg mx-auto">
-<!-- Hero Summary Section -->
-<section class="mb-10">
-<div class="bg-surface-container-lowest p-8 rounded-xl shadow-tinted relative overflow-hidden">
-<div class="relative z-10">
-<p class="text-on-surface-variant font-label text-sm uppercase tracking-widest mb-1">Total Inventory</p>
-<h1 class="text-5xl font-extrabold font-headline text-on-surface tracking-tighter">124</h1>
-<p class="text-primary font-medium mt-2 flex items-center gap-1">
-<span class="material-symbols-outlined text-sm">trending_up</span>
-                        +12% from last month
-                    </p>
-</div>
-<div class="absolute -right-4 -bottom-4 opacity-5">
-<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
-</div>
-</div>
-</section>
-<!-- Search & Filter Area (Editorial Utility) -->
-<div class="flex items-center justify-between mb-6">
-<h2 class="text-2xl font-bold font-headline">Products</h2>
-<div class="flex gap-2">
-<span class="bg-surface-container-highest p-2 rounded-full material-symbols-outlined text-on-surface-variant">search</span>
-<span class="bg-surface-container-highest p-2 rounded-full material-symbols-outlined text-on-surface-variant">filter_list</span>
-</div>
-</div>
-<!-- Product List -->
-<div class="space-y-6">
-<!-- Product Item 1 -->
-<div class="bg-surface-container-low rounded-xl p-4 flex items-center gap-4 group">
-<div class="w-20 h-20 rounded-lg overflow-hidden bg-surface-container-highest flex-shrink-0">
-<img class="w-full h-full object-cover" data-alt="Modern minimalist watch on a soft grey concrete background with natural architectural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe6AshoCdxf3z7dS2OoZ-q8O3RtujsllctcdurDdFZaj7zNt1yJYC7Yyw986U_WTHTK8rBSgMD7HEtYIXS2Cc2Y7zkG_xsmZzLkdDJ2AO7pqicjtVaNdaideb_cHYXhuxN9ZIZNo-qyiIsZxVGO2PrNppRjy7I-VOeOX1TZebPyIHOl2wfk4FBt9GSta3DZadhjIJIbFThG66TFPYLDMeNbVQ_-NA8WyjKwvi2mkVs6JRNxUfecGsTp21BDEsGgAIZ_KPVH2KEJ6o"/>
-</div>
-<div class="flex-grow min-w-0">
-<p class="font-headline font-bold text-on-surface truncate">Minimalist Wood Watch</p>
-<p class="text-primary font-semibold text-sm">$89.00</p>
-<p class="text-on-surface-variant text-xs mt-1">Stock: 42 units</p>
-</div>
-<div class="flex flex-col gap-2">
-<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
-<span class="material-symbols-outlined">edit</span>
-</button>
-<button class="p-2 text-on-surface-variant hover:text-error transition-colors">
-<span class="material-symbols-outlined">delete</span>
-</button>
-</div>
-</div>
-<!-- Product Item 2 -->
-<div class="bg-surface-container-low rounded-xl p-4 flex items-center gap-4 group">
-<div class="w-20 h-20 rounded-lg overflow-hidden bg-surface-container-highest flex-shrink-0">
-<img class="w-full h-full object-cover" data-alt="High-end wireless headphones placed on a stack of art books in a bright studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXbuyiz6qSjq4JiS1cVXvwPkittuVvs-a3YgpdIuW_MRthNtIeQLQr9VlHRHN6kvt6_ZWbZwRJVrhyCRIblXHRZ00M6RMGr-_zJdE_tctHoGUDOZ5Yvs5g1pyOwp6pw1XSLA-Xg4pm_dP-Dg1-H5jML1pUXf08dvRiLdgHRfhGFCNgF0X-V2QK1ivrD7gVW2zrc1lQEFgXGwngn1fqI4vyiz_bA17Q8zMyRXZx3G_qdmxovr45qsXpJ-QLN0bCsQxjCdJzvHDWEXo"/>
-</div>
-<div class="flex-grow min-w-0">
-<p class="font-headline font-bold text-on-surface truncate">Signature Studio Headphones</p>
-<p class="text-primary font-semibold text-sm">$299.00</p>
-<p class="text-on-surface-variant text-xs mt-1">Stock: 15 units</p>
-</div>
-<div class="flex flex-col gap-2">
-<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
-<span class="material-symbols-outlined">edit</span>
-</button>
-<button class="p-2 text-on-surface-variant hover:text-error transition-colors">
-<span class="material-symbols-outlined">delete</span>
-</button>
-</div>
-</div>
-<!-- Product Item 3 -->
-<div class="bg-surface-container-low rounded-xl p-4 flex items-center gap-4 group">
-<div class="w-20 h-20 rounded-lg overflow-hidden bg-surface-container-highest flex-shrink-0">
-<img class="w-full h-full object-cover" data-alt="Red athletic sneaker floating in mid-air against a clean white backdrop with soft ambient shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdVnaudE0zrIDoBXMeWr4qk94Ano-VtmSYqhDfTCXYKALV7AxAT-ttl0aY7Vmj-szf-wcbtDKdh4WUa-BgJEr0ThC06Dk8Az8C5xvdo34Yu9SoPoIAjxenIJgwBVzwOXLInZuqRMPlYX9V7E4CkW_ui2qV0QyDNJK5C1hUbfZeEp6cBphrZRhUgRaWePd1UDK2mYoFqcf60YkbvBM2-fLoqafwG-YIAm0M4M_j2s8ST7CVaZao5sZ9a3_X921Q-kDN72YySjazjSg"/>
-</div>
-<div class="flex-grow min-w-0">
-<p class="font-headline font-bold text-on-surface truncate">Performance Sport Shoes</p>
-<p class="text-primary font-semibold text-sm">$120.00</p>
-<p class="text-on-surface-variant text-xs mt-1">Stock: 8 units</p>
-</div>
-<div class="flex flex-col gap-2">
-<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
-<span class="material-symbols-outlined">edit</span>
-</button>
-<button class="p-2 text-on-surface-variant hover:text-error transition-colors">
-<span class="material-symbols-outlined">delete</span>
-</button>
-</div>
-</div>
-</div>
-<!-- Settings Section -->
-<section class="mt-16 mb-12">
-<h2 class="text-2xl font-bold font-headline mb-6">Store Settings</h2>
-<div class="bg-surface-container-high rounded-xl p-6 space-y-8">
-<!-- WhatsApp Input -->
-<div>
-<label class="block text-sm font-medium font-label text-on-surface-variant mb-2">WhatsApp Number</label>
-<div class="relative">
-<input class="w-full bg-surface-container-lowest border-none rounded-xl py-4 px-12 focus:ring-2 focus:ring-primary text-on-surface shadow-sm" type="text" value="+1 234 567 8900"/>
-<span class="material-symbols-outlined absolute left-4 top-4 text-on-surface-variant">chat</span>
-</div>
-<p class="text-[10px] text-on-surface-variant mt-2 px-1">Orders will be directed to this number.</p>
-</div>
-<!-- Price Toggle -->
-<div class="flex items-center justify-between">
-<div>
-<p class="font-bold font-headline text-on-surface">Show Prices</p>
-<p class="text-xs text-on-surface-variant">Toggle visibility for all products</p>
-</div>
-<div class="relative inline-flex items-center cursor-pointer">
-<div class="w-14 h-8 bg-primary-container rounded-full"></div>
-<div class="absolute left-7 w-6 h-6 bg-white rounded-full transition-all shadow-sm"></div>
-</div>
-</div>
-<!-- Catalog Privacy Toggle -->
-<div class="flex items-center justify-between">
-<div>
-<p class="font-bold font-headline text-on-surface">Public Catalog</p>
-<p class="text-xs text-on-surface-variant">Allow search engine indexing</p>
-</div>
-<div class="relative inline-flex items-center cursor-pointer">
-<div class="w-14 h-8 bg-surface-variant rounded-full"></div>
-<div class="absolute left-1 w-6 h-6 bg-white rounded-full transition-all shadow-sm"></div>
-</div>
-</div>
-</div>
-</section>
-</main>
-<!-- FAB -->
-<button class="fixed bottom-28 right-6 w-14 h-14 editorial-gradient text-on-primary rounded-2xl shadow-tinted flex items-center justify-center active:scale-90 duration-200 z-50">
-<span class="material-symbols-outlined text-2xl">add</span>
-</button>
-<!-- BottomNavBar -->
-<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-2 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-t-3xl z-50" style="box-shadow: 0px 12px 32px rgba(25, 28, 30, 0.06);">
-<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-2 hover:text-blue-500 active:scale-90 duration-200">
-<span class="material-symbols-outlined">dashboard</span>
-<span class="font-inter text-[10px] font-medium tracking-wide">Store</span>
-</div>
-<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-2 hover:text-blue-500 active:scale-90 duration-200">
-<span class="material-symbols-outlined">receipt_long</span>
-<span class="font-inter text-[10px] font-medium tracking-wide">Orders</span>
-</div>
-<div class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-2xl px-4 py-2 active:scale-90 duration-200">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
-<span class="font-inter text-[10px] font-medium tracking-wide">Products</span>
-</div>
-<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-2 hover:text-blue-500 active:scale-90 duration-200">
-<span class="material-symbols-outlined">settings</span>
-<span class="font-inter text-[10px] font-medium tracking-wide">Settings</span>
-</div>
-</nav>
-</body></html>
+        </div>
+    </header>
+
+    <main>
+        <!-- Summary -->
+        <section class="summary-card" id="summary-card">
+            <p class="summary-label">Total Inventory</p>
+            <h1 class="summary-value" id="inventory-count">124</h1>
+            <div class="summary-trend">
+                <span class="material-symbols-outlined" style="font-size:18px;">trending_up</span>
+                +12% from last month
+            </div>
+            <span class="material-symbols-outlined summary-bg-icon">inventory_2</span>
+        </section>
+
+        <!-- Products -->
+        <div class="section-header">
+            <h2 class="section-title">Products</h2>
+            <div class="section-actions">
+                <button class="icon-btn" onclick="toggleSearch()" title="Search" id="search-toggle">
+                    <span class="material-symbols-outlined">search</span>
+                </button>
+                <button class="icon-btn" title="Filter" id="filter-btn">
+                    <span class="material-symbols-outlined">filter_list</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-bar" id="search-bar">
+            <input type="text" placeholder="Search products..." oninput="filterProducts(this.value)" id="search-input"/>
+            <button onclick="toggleSearch()">
+                <span class="material-symbols-outlined" style="font-size:20px;">close</span>
+            </button>
+        </div>
+
+        <!-- Product List -->
+        <div class="product-list" id="product-list">
+            <div class="product-item" data-name="Minimalist Wood Watch" data-id="p1">
+                <div class="product-thumb">
+                    <img alt="Minimalist Wood Watch" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe6AshoCdxf3z7dS2OoZ-q8O3RtujsllctcdurDdFZaj7zNt1yJYC7Yyw986U_WTHTK8rBSgMD7HEtYIXS2Cc2Y7zkG_xsmZzLkdDJ2AO7pqicjtVaNdaideb_cHYXhuxN9ZIZNo-qyiIsZxVGO2PrNppRjy7I-VOeOX1TZebPyIHOl2wfk4FBt9GSta3DZadhjIJIbFThG66TFPYLDMeNbVQ_-NA8WyjKwvi2mkVs6JRNxUfecGsTp21BDEsGgAIZ_KPVH2KEJ6o"/>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Minimalist Wood Watch</div>
+                    <div class="product-price">$89.00</div>
+                    <div class="product-stock">Stock: 42 units</div>
+                </div>
+                <div class="product-actions">
+                    <button class="product-action-btn edit" onclick="showToast('Edit coming soon')" title="Edit product">
+                        <span class="material-symbols-outlined">edit</span>
+                    </button>
+                    <button class="product-action-btn delete" onclick="confirmDelete('p1', 'Minimalist Wood Watch')" title="Delete product">
+                        <span class="material-symbols-outlined">delete</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-item" data-name="Signature Studio Headphones" data-id="p2">
+                <div class="product-thumb">
+                    <img alt="Signature Studio Headphones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXbuyiz6qSjq4JiS1cVXvwPkittuVvs-a3YgpdIuW_MRthNtIeQLQr9VlHRHN6kvt6_ZWbZwRJVrhyCRIblXHRZ00M6RMGr-_zJdE_tctHoGUDOZ5Yvs5g1pyOwp6pw1XSLA-Xg4pm_dP-Dg1-H5jML1pUXf08dvRiLdgHRfhGFCNgF0X-V2QK1ivrD7gVW2zrc1lQEFgXGwngn1fqI4vyiz_bA17Q8zMyRXZx3G_qdmxovr45qsXpJ-QLN0bCsQxjCdJzvHDWEXo"/>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Signature Studio Headphones</div>
+                    <div class="product-price">$299.00</div>
+                    <div class="product-stock">Stock: 15 units</div>
+                </div>
+                <div class="product-actions">
+                    <button class="product-action-btn edit" onclick="showToast('Edit coming soon')" title="Edit product">
+                        <span class="material-symbols-outlined">edit</span>
+                    </button>
+                    <button class="product-action-btn delete" onclick="confirmDelete('p2', 'Signature Studio Headphones')" title="Delete product">
+                        <span class="material-symbols-outlined">delete</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-item" data-name="Performance Sport Shoes" data-id="p3">
+                <div class="product-thumb">
+                    <img alt="Performance Sport Shoes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdVnaudE0zrIDoBXMeWr4qk94Ano-VtmSYqhDfTCXYKALV7AxAT-ttl0aY7Vmj-szf-wcbtDKdh4WUa-BgJEr0ThC06Dk8Az8C5xvdo34Yu9SoPoIAjxenIJgwBVzwOXLInZuqRMPlYX9V7E4CkW_ui2qV0QyDNJK5C1hUbfZeEp6cBphrZRhUgRaWePd1UDK2mYoFqcf60YkbvBM2-fLoqafwG-YIAm0M4M_j2s8ST7CVaZao5sZ9a3_X921Q-kDN72YySjazjSg"/>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Performance Sport Shoes</div>
+                    <div class="product-price">$120.00</div>
+                    <div class="product-stock">Stock: 8 units</div>
+                </div>
+                <div class="product-actions">
+                    <button class="product-action-btn edit" onclick="showToast('Edit coming soon')" title="Edit product">
+                        <span class="material-symbols-outlined">edit</span>
+                    </button>
+                    <button class="product-action-btn delete" onclick="confirmDelete('p3', 'Performance Sport Shoes')" title="Delete product">
+                        <span class="material-symbols-outlined">delete</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Store Settings -->
+        <section class="settings-section">
+            <h2 class="section-title" style="margin-bottom:20px;">Store Settings</h2>
+            <div class="settings-card">
+                <div class="setting-row">
+                    <div class="setting-label">
+                        <h3>WhatsApp Number</h3>
+                        <p>Orders will be directed to this number</p>
+                    </div>
+                </div>
+                <div class="setting-input-wrap" style="margin-top:8px;">
+                    <span class="material-symbols-outlined">chat</span>
+                    <input class="setting-input" type="text" value="+1 234 567 8900" id="whatsapp-input" style="width:100%;" onfocus="this.select()" onblur="saveWhatsApp()"/>
+                </div>
+
+                <div class="setting-row" style="margin-top:24px;">
+                    <div class="setting-label">
+                        <h3>Show Prices</h3>
+                        <p>Toggle visibility for all products</p>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" checked id="toggle-prices" onchange="saveSetting('show_prices', this.checked)"/>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-label">
+                        <h3>Public Catalog</h3>
+                        <p>Allow search engine indexing</p>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="toggle-public" onchange="saveSetting('public_catalog', this.checked)"/>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FAB -->
+    <a class="fab" href="add-product.html" title="Add new product" id="add-product-fab">
+        <span class="material-symbols-outlined" style="font-size:28px;">add</span>
+    </a>
+
+    <!-- Delete Modal -->
+    <div class="modal-overlay" id="delete-modal">
+        <div class="modal">
+            <h3>Delete Product?</h3>
+            <p id="delete-modal-text">This will remove the product from your store.</p>
+            <div class="modal-actions">
+                <button class="modal-cancel" onclick="closeDeleteModal()">Cancel</button>
+                <button class="modal-delete" id="confirm-delete-btn" onclick="deleteProduct()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav" id="bottom-nav">
+        <a class="nav-item" href="storefront.html">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="nav-label">Store</span>
+        </a>
+        <a class="nav-item" href="orders.html">
+            <span class="material-symbols-outlined">receipt_long</span>
+            <span class="nav-label">Orders</span>
+        </a>
+        <a class="nav-item active" href="dashboard.html">
+            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">inventory_2</span>
+            <span class="nav-label">Products</span>
+        </a>
+        <a class="nav-item" href="settings.html">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="nav-label">Settings</span>
+        </a>
+    </nav>
+
+    <script>
+        let deleteTargetId = null;
+
+        // Search
+        function toggleSearch() {
+            const bar = document.getElementById('search-bar');
+            bar.classList.toggle('open');
+            if (bar.classList.contains('open')) {
+                document.getElementById('search-input').focus();
+            } else {
+                document.getElementById('search-input').value = '';
+                filterProducts('');
+            }
+        }
+
+        function filterProducts(query) {
+            const items = document.querySelectorAll('.product-item');
+            items.forEach(item => {
+                const name = item.dataset.name.toLowerCase();
+                item.style.display = name.includes(query.toLowerCase()) ? '' : 'none';
+            });
+        }
+
+        // Delete
+        function confirmDelete(id, name) {
+            deleteTargetId = id;
+            document.getElementById('delete-modal-text').textContent =
+                'Are you sure you want to delete "' + name + '"? This cannot be undone.';
+            document.getElementById('delete-modal').classList.add('open');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('delete-modal').classList.remove('open');
+            deleteTargetId = null;
+        }
+
+        function deleteProduct() {
+            if (deleteTargetId) {
+                const item = document.querySelector('[data-id="' + deleteTargetId + '"]');
+                if (item) {
+                    item.style.transition = 'opacity 0.3s, transform 0.3s';
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateX(-20px)';
+                    setTimeout(() => item.remove(), 300);
+                }
+                showToast('Product deleted');
+                closeDeleteModal();
+            }
+        }
+
+        // Close modal on backdrop click
+        document.getElementById('delete-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeDeleteModal();
+        });
+
+        // Settings
+        function saveWhatsApp() {
+            const val = document.getElementById('whatsapp-input').value;
+            localStorage.setItem('stitch_whatsapp', val);
+            showToast('WhatsApp number saved');
+        }
+
+        function saveSetting(key, value) {
+            const settings = JSON.parse(localStorage.getItem('stitch_settings') || '{}');
+            settings[key] = value;
+            localStorage.setItem('stitch_settings', JSON.stringify(settings));
+            showToast('Setting updated');
+        }
+
+        // Load settings
+        function loadSettings() {
+            const wa = localStorage.getItem('stitch_whatsapp');
+            if (wa) document.getElementById('whatsapp-input').value = wa;
+
+            const settings = JSON.parse(localStorage.getItem('stitch_settings') || '{}');
+            if (settings.show_prices !== undefined) document.getElementById('toggle-prices').checked = settings.show_prices;
+            if (settings.public_catalog !== undefined) document.getElementById('toggle-public').checked = settings.public_catalog;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        loadSettings();
+    </script>
+</body>
+</html>

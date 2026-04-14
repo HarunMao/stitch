@@ -1,269 +1,743 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Halwa & Henna — Somali Gifts & Sweets</title>
+    <meta name="description" content="Shop authentic Somali sweets, gifts, clothing, and electronics. Order via WhatsApp."/>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        :root {
+            --primary: #0050cb;
+            --primary-container: #0066ff;
+            --on-primary: #ffffff;
+            --background: #f7f9fc;
+            --surface-container-low: #f2f4f7;
+            --surface-container-lowest: #ffffff;
+            --surface-container-high: #e6e8eb;
+            --surface-container-highest: #e0e3e6;
+            --on-surface: #191c1e;
+            --on-surface-variant: #424656;
+            --outline-variant: #c2c6d8;
+        }
 
-<html class="light" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Somali Essentials - Storefront</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "on-tertiary-fixed": "#390c00",
-                        "outline": "#727687",
-                        "surface-dim": "#d8dadd",
-                        "on-primary-fixed": "#001849",
-                        "surface-container-high": "#e6e8eb",
-                        "surface-container-lowest": "#ffffff",
-                        "tertiary-fixed": "#ffdbd0",
-                        "tertiary-container": "#cc4204",
-                        "inverse-surface": "#2d3133",
-                        "secondary-fixed-dim": "#b3c5ff",
-                        "inverse-on-surface": "#eff1f4",
-                        "surface-container": "#eceef1",
-                        "inverse-primary": "#b3c5ff",
-                        "surface-container-highest": "#e0e3e6",
-                        "primary-container": "#0066ff",
-                        "background": "#f7f9fc",
-                        "error": "#ba1a1a",
-                        "on-secondary-fixed-variant": "#284386",
-                        "on-secondary-container": "#294487",
-                        "primary-fixed": "#dae1ff",
-                        "on-surface": "#191c1e",
-                        "on-secondary": "#ffffff",
-                        "on-primary-fixed-variant": "#003fa4",
-                        "on-primary": "#ffffff",
-                        "outline-variant": "#c2c6d8",
-                        "surface-bright": "#f7f9fc",
-                        "surface": "#f7f9fc",
-                        "error-container": "#ffdad6",
-                        "secondary": "#425ca0",
-                        "primary": "#0050cb",
-                        "tertiary-fixed-dim": "#ffb59d",
-                        "on-background": "#191c1e",
-                        "on-surface-variant": "#424656",
-                        "surface-variant": "#e0e3e6",
-                        "surface-container-low": "#f2f4f7",
-                        "on-primary-container": "#f8f7ff",
-                        "on-error": "#ffffff",
-                        "on-secondary-fixed": "#001849",
-                        "primary-fixed-dim": "#b3c5ff",
-                        "secondary-container": "#9bb4fe",
-                        "on-tertiary-fixed-variant": "#832600",
-                        "surface-tint": "#0054d6",
-                        "on-tertiary-container": "#fff6f4",
-                        "on-error-container": "#93000a",
-                        "secondary-fixed": "#dae1ff",
-                        "tertiary": "#a33200",
-                        "on-tertiary": "#ffffff"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "fontFamily": {
-                        "headline": ["Manrope"],
-                        "body": ["Inter"],
-                        "label": ["Inter"]
-                    }
-                }
-            }
-        }
-    </script>
-<style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f7f9fc;
+            background-color: var(--background);
+            color: var(--on-surface);
+            min-height: 100dvh;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 100px;
         }
-        h1, h2, h3, .headline {
+
+        h1, h2, h3, .headline { font-family: 'Manrope', sans-serif; }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            height: 60px;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .header-brand a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .header-store-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(0, 80, 203, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        .header-store-name {
             font-family: 'Manrope', sans-serif;
+            font-weight: 800;
+            font-size: 17px;
+            letter-spacing: -0.02em;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .header-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--on-surface-variant);
+            padding: 6px;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+
+        .header-actions button:hover { background: var(--surface-container-low); }
+        .header-actions button:active { transform: scale(0.9); }
+
+        /* Main */
+        main {
+            padding: 72px 12px 24px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* Brand Hero */
+        .brand-hero {
+            background: var(--surface-container-lowest);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .brand-logo {
+            width: 72px;
+            height: 72px;
+            border-radius: 14px;
+            overflow: hidden;
+            background: var(--surface-container-high);
+            flex-shrink: 0;
+        }
+
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-info { flex: 1; min-width: 0; }
+
+        .brand-info h1 {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+        }
+
+        .brand-info p {
+            font-size: 12px;
+            color: var(--on-surface-variant);
+            line-height: 1.5;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .brand-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .brand-tag {
+            padding: 4px 10px;
+            background: var(--surface-container-highest);
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--on-surface-variant);
+        }
+
+        /* Category Chips */
+        .category-chips {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 16px;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .category-chips::-webkit-scrollbar { display: none; }
+
+        .cat-chip {
+            white-space: nowrap;
+            padding: 8px 18px;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--surface-container-highest);
+            color: var(--on-surface-variant);
+        }
+
+        .cat-chip:hover { background: var(--surface-container-high); }
+
+        .cat-chip.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ======== PRODUCT GRID — 2 cols mobile, 3 cols desktop ======== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+        }
+
+        .product-card {
+            background: var(--surface-container-lowest);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(25, 28, 30, 0.08);
+        }
+
+        .product-card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .product-img {
+            aspect-ratio: 1;
+            width: 100%;
+            background: var(--surface-container-low);
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+
+        /* Compact card body for mobile 2-col */
+        .product-body {
+            padding: 10px 12px 12px;
+        }
+
+        .product-name {
+            font-family: 'Manrope', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 2px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .product-order-btn {
+            display: flex;
+            width: 100%;
+            height: 36px;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-container));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 11px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .product-order-btn:hover { opacity: 0.9; }
+        .product-order-btn:active { transform: scale(0.97); }
+
+        /* Desktop: bigger cards */
+        @media (min-width: 640px) {
+            main { padding: 80px 24px 32px; }
+            .header { padding: 0 24px; height: 64px; }
+            .brand-hero { padding: 28px; gap: 24px; border-radius: 20px; }
+            .brand-logo { width: 88px; height: 88px; }
+            .brand-info h1 { font-size: 26px; }
+            .brand-info p { font-size: 14px; -webkit-line-clamp: 3; }
+            .product-body { padding: 16px 18px 18px; }
+            .product-name { font-size: 15px; margin-bottom: 4px; }
+            .product-price { font-size: 16px; margin-bottom: 12px; }
+            .product-order-btn { height: 44px; font-size: 13px; border-radius: 12px; gap: 8px; }
+        }
+
+        /* Search Overlay */
+        .search-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 80px 16px;
+        }
+
+        .search-overlay.open { display: flex; }
+
+        .search-box {
+            width: 100%;
+            max-width: 480px;
+            background: var(--surface-container-lowest);
+            border-radius: 20px;
+            padding: 20px;
+            animation: fadeUp 0.3s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(-12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .search-input-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--surface-container-low);
+            border-radius: 14px;
+            padding: 0 14px;
+            height: 48px;
+        }
+
+        .search-input-wrap input {
+            flex: 1;
+            background: none;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            color: var(--on-surface);
+            outline: none;
+        }
+
+        .search-input-wrap input::placeholder { color: var(--outline-variant); }
+
+        .search-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--on-surface-variant);
+            padding: 4px;
+        }
+
+        .search-results {
+            margin-top: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.15s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .search-result-item:hover { background: var(--surface-container-low); }
+
+        .search-result-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--surface-container-high);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .search-result-img img { width: 100%; height: 100%; object-fit: cover; }
+        .search-result-name { font-weight: 600; font-size: 14px; }
+        .search-result-price { font-size: 12px; color: var(--primary); font-weight: 600; }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 8px 16px 24px;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px 24px 0 0;
+            z-index: 50;
+            box-shadow: 0 -4px 24px rgba(25, 28, 30, 0.04);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 16px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--on-surface-variant);
+            transition: all 0.2s;
+            gap: 2px;
+        }
+
+        .nav-item:active { transform: scale(0.9); }
+
+        .nav-item.active {
+            background: rgba(0, 80, 203, 0.08);
+            color: var(--primary);
+        }
+
+        .nav-item span.nav-label {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.03em;
         }
     </style>
-<style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
-  </style>
-  </head>
-<body class="bg-background text-on-surface antialiased">
-<!-- TopAppBar -->
-<header class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 w-full">
-<div class="flex items-center gap-3">
-<div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 text-blue-600">
-<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
-</div>
-<span class="text-xl font-black text-slate-900 dark:text-slate-50 tracking-tight">Somali Essentials</span>
-</div>
-<div class="flex items-center gap-4">
-<button class="text-slate-500 dark:text-slate-400 hover:opacity-80 transition-opacity active:scale-95 duration-200">
-<span class="material-symbols-outlined" data-icon="search">search</span>
-</button>
-<button class="text-slate-500 dark:text-slate-400 hover:opacity-80 transition-opacity active:scale-95 duration-200">
-<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
-</button>
-</div>
-</header>
-<main class="pt-24 pb-32 px-6 max-w-5xl mx-auto">
-<!-- Brand Hero Section -->
-<section class="mb-12">
-<div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col md:flex-row items-center gap-8 shadow-none border-none">
-<div class="w-24 h-24 md:w-32 md:h-32 rounded-xl overflow-hidden bg-surface-container-high flex-shrink-0">
-<img alt="Somali Essentials Logo" class="w-full h-full object-cover" data-alt="Minimalist gold and white circular logo with elegant Arabic calligraphy patterns on a soft beige background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKTQp4q6tm-wmye8aL2uP4iov4-cJEOmTl0eSlotTMeq7mnwdKAc-PdBWB62xNKSL9UXWJqwyUVgp9qz-4N1v2cms6KKDP9Qogz76dsvwLpn_VWH0u-qjkVDJ-INwq8CNTG-sSXu17bj1MWN-V7N3ikFYvdy_NTWUE1Q80l156FCMO1-nIeX8i-V6ncIE7Li3z5anPy9eq0tFihi7DhIKiHW_RJkb-luESo-J3FS0kQanMkJFYTywQx--X27B9qw9ZWawuDKSGQpU"/>
-</div>
-<div class="text-center md:text-left">
-<h1 class="text-3xl font-extrabold text-on-surface mb-2 tracking-tight">Somali Essentials</h1>
-<p class="text-on-surface-variant text-base leading-relaxed max-w-xl">
-                        Curating the finest Frankincense, traditional Uunsi, and authentic artisanal goods. Bringing the timeless scents of East Africa directly to your home.
-                    </p>
-<div class="mt-4 flex flex-wrap justify-center md:justify-start gap-2">
-<span class="px-4 py-1.5 bg-surface-container-highest rounded-full text-sm font-medium text-on-surface-variant">Natural</span>
-<span class="px-4 py-1.5 bg-surface-container-highest rounded-full text-sm font-medium text-on-surface-variant">Handcrafted</span>
-<span class="px-4 py-1.5 bg-surface-container-highest rounded-full text-sm font-medium text-on-surface-variant">Global Shipping</span>
-</div>
-</div>
-</div>
-</section>
-<!-- Category Filter (Chips) -->
-<div class="flex gap-3 overflow-x-auto pb-6 no-scrollbar">
-<button class="whitespace-nowrap px-6 py-2.5 bg-primary text-on-primary rounded-full font-semibold text-sm transition-all duration-200">All Products</button>
-<button class="whitespace-nowrap px-6 py-2.5 bg-surface-container-highest text-on-surface-variant hover:bg-surface-variant rounded-full font-medium text-sm transition-all duration-200">Incense</button>
-<button class="whitespace-nowrap px-6 py-2.5 bg-surface-container-highest text-on-surface-variant hover:bg-surface-variant rounded-full font-medium text-sm transition-all duration-200">Oils</button>
-<button class="whitespace-nowrap px-6 py-2.5 bg-surface-container-highest text-on-surface-variant hover:bg-surface-variant rounded-full font-medium text-sm transition-all duration-200">Artisanal</button>
-<button class="whitespace-nowrap px-6 py-2.5 bg-surface-container-highest text-on-surface-variant hover:bg-surface-variant rounded-full font-medium text-sm transition-all duration-200">Gift Sets</button>
-</div>
-<!-- Product Grid -->
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-<!-- Product Card 1 -->
-<div class="bg-surface-container-lowest rounded-xl overflow-hidden group transition-all duration-300">
-<div class="aspect-square w-full bg-surface-container-low overflow-hidden relative">
-<img alt="Pure Frankincense" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Macro photo of golden amber-colored resin tears of frankincense in a small wooden bowl on a neutral linen surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlDJl4UrH4pfS-eUtgKeExzRfSMZwbXS1aw4uszc8KSeMcjkAEyEYoonH-zQH3-svvFmb-NjAhpdOxR0q2mPvFtplZgSd4jwdO2LtPwtnb0qSWvW8TCPtFfn6ROwH-fHk_EKhg8VEMLTwkRGnDX6E4-_mclL6we3by3sB_YPTQ3t4Y4ePdUyFZX1h1JfHvDuZYP_Jd3tjYBNJBq6zMDEa8iXJsMTc5wvHlMTp7Yh2JefMUkVeeQghIr53VGa0XHTOoQYEQNN8iHsc"/>
-</div>
-<div class="p-6">
-<div class="flex justify-between items-start mb-2">
-<h3 class="text-xl font-bold text-on-surface">Pure Frankincense</h3>
-<span class="text-primary font-bold text-lg">$24.00</span>
-</div>
-<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">High-grade resins from the Puntland region, known for deep earthy notes.</p>
-<button class="w-full h-14 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
-<span class="material-symbols-outlined text-lg" data-icon="chat">chat</span>
-                        Order on WhatsApp
-                    </button>
-</div>
-</div>
-<!-- Product Card 2 -->
-<div class="bg-surface-container-lowest rounded-xl overflow-hidden group transition-all duration-300">
-<div class="aspect-square w-full bg-surface-container-low overflow-hidden relative">
-<img alt="Traditional Burner" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Handcrafted white ceramic incense burner with traditional geometric cutouts, soft smoke rising in a serene interior setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgr6t7hC19Px5kH6njz3HRa0E5NFDxc4taFdcTacDi3gPf8AbqglcWcDSK8ZZPRO6-trWLumcoH_av_PwyL5rwddEc4HdWALp_MGRUvs6_Dx6j8WX5A-HhTWmt4eabFsbq4SSU18mER0wx2iGAZteWsZ-MlXNnYxvJPUIpJp3JgRdn9_eZ1MJa4iQ2ey1mhIcltpXqpU2P5yiHCMs2mqpXGRishgH368G61cPEfc0rX1ZwxuGYv2w6ehxRalttCD3rS7_DSDPMaJU"/>
-</div>
-<div class="p-6">
-<div class="flex justify-between items-start mb-2">
-<h3 class="text-xl font-bold text-on-surface">Clay Burner</h3>
-<span class="text-primary font-bold text-lg">$35.00</span>
-</div>
-<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Artisanal hand-carved clay Dabqaad, essential for authentic incense burning.</p>
-<button class="w-full h-14 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
-<span class="material-symbols-outlined text-lg" data-icon="chat">chat</span>
-                        Order on WhatsApp
-                    </button>
-</div>
-</div>
-<!-- Product Card 3 -->
-<div class="bg-surface-container-lowest rounded-xl overflow-hidden group transition-all duration-300">
-<div class="aspect-square w-full bg-surface-container-low overflow-hidden relative">
-<img alt="Luxury Uunsi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close up of dark rich Uunsi incense chips infused with oils in a decorative glass jar, warm moody lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWQR-gZs_kuEoWxHZZFhRpL_y6bgQZDPW3jFGXf3stvc0jLwrkx5JVZ4kmQdO9m62oyIQRmrGDUzCicrG0VgWZzcbLR9IZpyylwY-6q8Yn1HvkYQlWRs7DoBq8SP6vtNBCFOJP6DeP2ULK-D3AxqNAMMjK7iGHhf3CnU1aNzehs6yUNdCaT0n2qAsMh-xlzJYojOz5PqNoVHN1zq4-EoOn9z-dnMv0a8FOpk9uBqIKniGYaj4jg8Jv0nGI0S77L_kN7hxFu-73h9E"/>
-</div>
-<div class="p-6">
-<div class="flex justify-between items-start mb-2">
-<h3 class="text-xl font-bold text-on-surface">Luxury Uunsi</h3>
-<span class="text-primary font-bold text-lg">$42.00</span>
-</div>
-<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Specially blended aromatic wood chips with sugar and essential floral oils.</p>
-<button class="w-full h-14 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
-<span class="material-symbols-outlined text-lg" data-icon="chat">chat</span>
-                        Order on WhatsApp
-                    </button>
-</div>
-</div>
-<!-- Product Card 4 -->
-<div class="bg-surface-container-lowest rounded-xl overflow-hidden group transition-all duration-300">
-<div class="aspect-square w-full bg-surface-container-low overflow-hidden relative">
-<img alt="Somali Coffee Blend" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Traditional coffee beans and spices like cardamom and ginger on a rustic wooden platter with a copper pot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7XQF0di4maSQXxaJJTuPZS7ZJyWcM94ALPIeh_TMPgFIOJBDFxRKqhkuAoyRLxFfoIHvK3_PdGAu4znSq0QcTvOjHMHuQxx2u8gjwe_reAism6T6HFpBR9OqRycejbu2E-_2GM6odNhJpuzWtjvUEC5BhN_P1Tq7jPyQt39FaJDaUAXx5AzMaGOvq675VHOktu7TRXTkPqTXFplYwWsZEACteQIcxrei3hCRn135STq7_w6Fzqyk_821Y7GjuRL9zGeKsyOhnWWI"/>
-</div>
-<div class="p-6">
-<div class="flex justify-between items-start mb-2">
-<h3 class="text-xl font-bold text-on-surface">Spiced Coffee</h3>
-<span class="text-primary font-bold text-lg">$18.00</span>
-</div>
-<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Qahwa blend with cardamom, ginger, and cinnamon for a traditional taste.</p>
-<button class="w-full h-14 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
-<span class="material-symbols-outlined text-lg" data-icon="chat">chat</span>
-                        Order on WhatsApp
-                    </button>
-</div>
-</div>
-<!-- Product Card 5 -->
-<div class="bg-surface-container-lowest rounded-xl overflow-hidden group transition-all duration-300">
-<div class="aspect-square w-full bg-surface-container-low overflow-hidden relative">
-<img alt="Handwoven Basket" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Artisanal handwoven colorful grass basket with intricate traditional patterns, isolated on a clean white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZedesteVvwyO6ogHs2R_dM1qO7f64pgA5aOAj65iQAkqtrxa_q0s5e651bPGvpcxWnTuGXMI8NEf3Kqo5JZolkvM_yMNHwjbioHUhT0xhboaaHs1wxFDXNA1lRLB2rylPAClUHjJQGV3Unn_GmRC5wqUFnZ-RYq-1iZHTWxilQEjZ2LvwEGlXekfMipiD35Gkb5soTWZ4LRIjrvO8NdRdbvSA5nXQp4H44D0vXMZtiDxuYTsL_QIf_47qAOBXjfJxVT-IfoVkORk"/>
-</div>
-<div class="p-6">
-<div class="flex justify-between items-start mb-2">
-<h3 class="text-xl font-bold text-on-surface">Handwoven Basket</h3>
-<span class="text-primary font-bold text-lg">$28.00</span>
-</div>
-<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Authentic hand-weaved decorative baskets using natural desert grasses.</p>
-<button class="w-full h-14 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
-<span class="material-symbols-outlined text-lg" data-icon="chat">chat</span>
-                        Order on WhatsApp
-                    </button>
-</div>
-</div>
-<!-- Product Card 6 -->
-<div class="bg-surface-container-lowest rounded-xl overflow-hidden group transition-all duration-300">
-<div class="aspect-square w-full bg-surface-container-low overflow-hidden relative">
-<img alt="Organic Sesame Oil" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Glass bottle of golden sesame oil with seeds scattered around on a dark slate background, professional product lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeFi1tLBwcwU2Hw_NvuMZnUzvp0DBlKNnAiPuEs9Azlt6TCYwsnR9Nfqsld2wyoLM2M-rjhbxKvgY5SkSs6B9OQa9O3ujXgkwBtFZNzzDByOlfMs9le6Y3g2sjcv749mLqyGfMD2O9cgk2cPyeg3FTvSqaNZNPI52AEBNQBujL-vhUn27C2m6NINcZDFme53kbOY--SVIAyTNv-N_7sdJeNUshtXQlkAwDytWGnee3Vuck1myxU5AMm6Spe3i_HB97k4y7evJqWU8"/>
-</div>
-<div class="p-6">
-<div class="flex justify-between items-start mb-2">
-<h3 class="text-xl font-bold text-on-surface">Cold Pressed Oil</h3>
-<span class="text-primary font-bold text-lg">$15.00</span>
-</div>
-<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Pure sesame oil, cold-pressed to retain its natural nutty flavor and nutrients.</p>
-<button class="w-full h-14 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
-<span class="material-symbols-outlined text-lg" data-icon="chat">chat</span>
-                        Order on WhatsApp
-                    </button>
-</div>
-</div>
-</div>
-</main>
-<!-- BottomNavBar -->
-<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-2 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-t-3xl z-50 shadow-[0px_12px_32px_rgba(25,28,30,0.06)]">
-<a class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-2xl px-4 py-2 active:scale-90 duration-200" href="#">
-<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
-<span class="font-inter text-[10px] font-medium tracking-wide">Store</span>
-</a>
-<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-2 hover:text-blue-500 active:scale-90 duration-200" href="#">
-<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
-<span class="font-inter text-[10px] font-medium tracking-wide">Orders</span>
-</a>
-<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-2 hover:text-blue-500 active:scale-90 duration-200" href="#">
-<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
-<span class="font-inter text-[10px] font-medium tracking-wide">Products</span>
-</a>
-<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-2 hover:text-blue-500 active:scale-90 duration-200" href="#">
-<span class="material-symbols-outlined" data-icon="settings">settings</span>
-<span class="font-inter text-[10px] font-medium tracking-wide">Settings</span>
-</a>
-</nav>
-</body></html>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="top-header">
+        <div class="header-brand">
+            <a href="index.html">
+                <div class="header-store-icon">
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">storefront</span>
+                </div>
+                <span class="header-store-name">Halwa & Henna</span>
+            </a>
+        </div>
+        <div class="header-actions">
+            <button onclick="openSearch()" title="Search products" id="search-btn">
+                <span class="material-symbols-outlined">search</span>
+            </button>
+            <button onclick="location.href='dashboard.html'" title="Seller dashboard" id="account-btn">
+                <span class="material-symbols-outlined">account_circle</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Brand Hero -->
+        <section class="brand-hero" id="brand-hero">
+            <div class="brand-logo">
+                <img alt="Halwa & Henna Logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKTQp4q6tm-wmye8aL2uP4iov4-cJEOmTl0eSlotTMeq7mnwdKAc-PdBWB62xNKSL9UXWJqwyUVgp9qz-4N1v2cms6KKDP9Qogz76dsvwLpn_VWH0u-qjkVDJ-INwq8CNTG-sSXu17bj1MWN-V7N3ikFYvdy_NTWUE1Q80l156FCMO1-nIeX8i-V6ncIE7Li3z5anPy9eq0tFihi7DhIKiHW_RJkb-luESo-J3FS0kQanMkJFYTywQx--X27B9qw9ZWawuDKSGQpU"/>
+            </div>
+            <div class="brand-info">
+                <h1>Halwa & Henna</h1>
+                <p>Authentic Somali sweets, elegant gifts, traditional clothing, and the latest electronics. Everything your community needs, delivered via WhatsApp.</p>
+                <div class="brand-tags">
+                    <span class="brand-tag">🍬 Sweets</span>
+                    <span class="brand-tag">🎁 Gifts</span>
+                    <span class="brand-tag">📱 Electronics</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Filter -->
+        <div class="category-chips" id="category-chips">
+            <button class="cat-chip active" onclick="filterProducts('all', this)">All</button>
+            <button class="cat-chip" onclick="filterProducts('sweets', this)">🍬 Sweets</button>
+            <button class="cat-chip" onclick="filterProducts('gifts', this)">🎁 Gifts</button>
+            <button class="cat-chip" onclick="filterProducts('clothing', this)">👗 Clothing</button>
+            <button class="cat-chip" onclick="filterProducts('electronics', this)">📱 Electronics</button>
+            <button class="cat-chip" onclick="filterProducts('incense', this)">🪔 Incense</button>
+        </div>
+
+        <!-- Product Grid — 2 cols mobile, 3 cols desktop -->
+        <div class="product-grid" id="product-grid">
+
+            <!-- Product 1: Somali Halwa -->
+            <div class="product-card" data-category="sweets" data-name="Somali Halwa" data-price="12.00">
+                <a class="product-card-link" href="product.html?id=1&name=Somali+Halwa&price=12.00">
+                    <div class="product-img">
+                        <img alt="Somali Halwa" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlDJl4UrH4pfS-eUtgKeExzRfSMZwbXS1aw4uszc8KSeMcjkAEyEYoonH-zQH3-svvFmb-NjAhpdOxR0q2mPvFtplZgSd4jwdO2LtPwtnb0qSWvW8TCPtFfn6ROwH-fHk_EKhg8VEMLTwkRGnDX6E4-_mclL6we3by3sB_YPTQ3t4Y4ePdUyFZX1h1JfHvDuZYP_Jd3tjYBNJBq6zMDEa8iXJsMTc5wvHlMTp7Yh2JefMUkVeeQghIr53VGa0XHTOoQYEQNN8iHsc"/>
+                    </div>
+                </a>
+                <div class="product-body">
+                    <a class="product-card-link" href="product.html?id=1&name=Somali+Halwa&price=12.00">
+                        <div class="product-name">Somali Halwa</div>
+                        <div class="product-price">$12.00</div>
+                    </a>
+                    <a class="product-order-btn" href="https://wa.me/1234567890?text=Hello!%20I'd%20like%20to%20order%20Somali%20Halwa%20(%2412.00)" target="_blank">
+                        <span class="material-symbols-outlined" style="font-size:16px;">chat</span>
+                        Order
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 2: Buskut Cookies -->
+            <div class="product-card" data-category="sweets" data-name="Buskut Cookies" data-price="8.00">
+                <a class="product-card-link" href="product.html?id=2&name=Buskut+Cookies&price=8.00">
+                    <div class="product-img">
+                        <img alt="Buskut Cookies" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgr6t7hC19Px5kH6njz3HRa0E5NFDxc4taFdcTacDi3gPf8AbqglcWcDSK8ZZPRO6-trWLumcoH_av_PwyL5rwddEc4HdWALp_MGRUvs6_Dx6j8WX5A-HhTWmt4eabFsbq4SSU18mER0wx2iGAZteWsZ-MlXNnYxvJPUIpJp3JgRdn9_eZ1MJa4iQ2ey1mhIcltpXqpU2P5yiHCMs2mqpXGRishgH368G61cPEfc0rX1ZwxuGYv2w6ehxRalttCD3rS7_DSDPMaJU"/>
+                    </div>
+                </a>
+                <div class="product-body">
+                    <a class="product-card-link" href="product.html?id=2&name=Buskut+Cookies&price=8.00">
+                        <div class="product-name">Buskut Cookies</div>
+                        <div class="product-price">$8.00</div>
+                    </a>
+                    <a class="product-order-btn" href="https://wa.me/1234567890?text=Hello!%20I'd%20like%20to%20order%20Buskut%20Cookies%20(%248.00)" target="_blank">
+                        <span class="material-symbols-outlined" style="font-size:16px;">chat</span>
+                        Order
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 3: Dirac Gift Set -->
+            <div class="product-card" data-category="gifts" data-name="Dirac Gift Set" data-price="45.00">
+                <a class="product-card-link" href="product.html?id=3&name=Dirac+Gift+Set&price=45.00">
+                    <div class="product-img">
+                        <img alt="Dirac Gift Set" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWQR-gZs_kuEoWxHZZFhRpL_y6bgQZDPW3jFGXf3stvc0jLwrkx5JVZ4kmQdO9m62oyIQRmrGDUzCicrG0VgWZzcbLR9IZpyylwY-6q8Yn1HvkYQlWRs7DoBq8SP6vtNBCFOJP6DeP2ULK-D3AxqNAMMjK7iGHhf3CnU1aNzehs6yUNdCaT0n2qAsMh-xlzJYojOz5PqNoVHN1zq4-EoOn9z-dnMv0a8FOpk9uBqIKniGYaj4jg8Jv0nGI0S77L_kN7hxFu-73h9E"/>
+                    </div>
+                </a>
+                <div class="product-body">
+                    <a class="product-card-link" href="product.html?id=3&name=Dirac+Gift+Set&price=45.00">
+                        <div class="product-name">Dirac Gift Set</div>
+                        <div class="product-price">$45.00</div>
+                    </a>
+                    <a class="product-order-btn" href="https://wa.me/1234567890?text=Hello!%20I'd%20like%20to%20order%20a%20Dirac%20Gift%20Set%20(%2445.00)" target="_blank">
+                        <span class="material-symbols-outlined" style="font-size:16px;">chat</span>
+                        Order
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 4: Garbasaar Dress -->
+            <div class="product-card" data-category="clothing" data-name="Garbasaar Dress" data-price="65.00">
+                <a class="product-card-link" href="product.html?id=4&name=Garbasaar+Dress&price=65.00">
+                    <div class="product-img">
+                        <img alt="Garbasaar Dress" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7XQF0di4maSQXxaJJTuPZS7ZJyWcM94ALPIeh_TMPgFIOJBDFxRKqhkuAoyRLxFfoIHvK3_PdGAu4znSq0QcTvOjHMHuQxx2u8gjwe_reAism6T6HFpBR9OqRycejbu2E-_2GM6odNhJpuzWtjvUEC5BhN_P1Tq7jPyQt39FaJDaUAXx5AzMaGOvq675VHOktu7TRXTkPqTXFplYwWsZEACteQIcxrei3hCRn135STq7_w6Fzqyk_821Y7GjuRL9zGeKsyOhnWWI"/>
+                    </div>
+                </a>
+                <div class="product-body">
+                    <a class="product-card-link" href="product.html?id=4&name=Garbasaar+Dress&price=65.00">
+                        <div class="product-name">Garbasaar Dress</div>
+                        <div class="product-price">$65.00</div>
+                    </a>
+                    <a class="product-order-btn" href="https://wa.me/1234567890?text=Hello!%20I'd%20like%20to%20order%20a%20Garbasaar%20Dress%20(%2465.00)" target="_blank">
+                        <span class="material-symbols-outlined" style="font-size:16px;">chat</span>
+                        Order
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 5: Wireless Earbuds -->
+            <div class="product-card" data-category="electronics" data-name="Wireless Earbuds" data-price="29.00">
+                <a class="product-card-link" href="product.html?id=5&name=Wireless+Earbuds&price=29.00">
+                    <div class="product-img">
+                        <img alt="Wireless Earbuds" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZedesteVvwyO6ogHs2R_dM1qO7f64pgA5aOAj65iQAkqtrxa_q0s5e651bPGvpcxWnTuGXMI8NEf3Kqo5JZolkvM_yMNHwjbioHUhT0xhboaaHs1wxFDXNA1lRLB2rylPAClUHjJQGV3Unn_GmRC5wqUFnZ-RYq-1iZHTWxilQEjZ2LvwEGlXekfMipiD35Gkb5soTWZ4LRIjrvO8NdRdbvSA5nXQp4H44D0vXMZtiDxuYTsL_QIf_47qAOBXjfJxVT-IfoVkORk"/>
+                    </div>
+                </a>
+                <div class="product-body">
+                    <a class="product-card-link" href="product.html?id=5&name=Wireless+Earbuds&price=29.00">
+                        <div class="product-name">Wireless Earbuds</div>
+                        <div class="product-price">$29.00</div>
+                    </a>
+                    <a class="product-order-btn" href="https://wa.me/1234567890?text=Hello!%20I'd%20like%20to%20order%20Wireless%20Earbuds%20(%2429.00)" target="_blank">
+                        <span class="material-symbols-outlined" style="font-size:16px;">chat</span>
+                        Order
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 6: Luxury Uunsi -->
+            <div class="product-card" data-category="incense" data-name="Luxury Uunsi" data-price="18.00">
+                <a class="product-card-link" href="product.html?id=6&name=Luxury+Uunsi&price=18.00">
+                    <div class="product-img">
+                        <img alt="Luxury Uunsi" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeFi1tLBwcwU2Hw_NvuMZnUzvp0DBlKNnAiPuEs9Azlt6TCYwsnR9Nfqsld2wyoLM2M-rjhbxKvgY5SkSs6B9OQa9O3ujXgkwBtFZNzzDByOlfMs9le6Y3g2sjcv749mLqyGfMD2O9cgk2cPyeg3FTvSqaNZNPI52AEBNQBujL-vhUn27C2m6NINcZDFme53kbOY--SVIAyTNv-N_7sdJeNUshtXQlkAwDytWGnee3Vuck1myxU5AMm6Spe3i_HB97k4y7evJqWU8"/>
+                    </div>
+                </a>
+                <div class="product-body">
+                    <a class="product-card-link" href="product.html?id=6&name=Luxury+Uunsi&price=18.00">
+                        <div class="product-name">Luxury Uunsi</div>
+                        <div class="product-price">$18.00</div>
+                    </a>
+                    <a class="product-order-btn" href="https://wa.me/1234567890?text=Hello!%20I'd%20like%20to%20order%20Luxury%20Uunsi%20(%2418.00)" target="_blank">
+                        <span class="material-symbols-outlined" style="font-size:16px;">chat</span>
+                        Order
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 7: Phone Case -->
+            <div class="product-card" data-category="electronics" data-name="Designer Phone Case" data-price="15.00">
+                <a class="product-card-link" href="product.html?id=7&name=Designer+Phone+Case&price=15.00">
+                    <div class="product-img">
+                        <img alt="Designer Phone Case" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe6AshoCdxf3z7dS2OoZ-q8O3RtujsllctcdurDdFZaj7zNt1yJYC7Yyw986U_WTHTK8rBSgMD7HEtYIXS2Cc2Y7zkG_xsmZzLkdDJ2AO7pqicjtVaNdaideb_cHYXhuxN9ZIZNo-qyiIsZxVGO2PrNppRjy7I-VOeOX1TZebPyIHOl2wfk4FBt9GSta3DZadhjIJIbFThG66TFPYLDMeNbVQ_-NA8WyjKwvi2mkVs6JRNxUfecGsTp21BDEsGgAIZ_KPVH2KEJ6o"/>
+                    </div>
+                </a>
+                <div class="product-body">
+                    <a class="product-card-link" href="product.html?id=7&name=Designer+Phone+Case&price=15.00">
+                        <div class="product-name">Designer Phone Case</div>
+                        <div class="product-price">$15.00</div>
+                    </a>
+                    <a class="product-order-btn" href="https://wa.me/1234567890?text=Hello!%20I'd%20like%20to%20order%20a%20Designer%20Phone%20Case%20(%2415.00)" target="_blank">
+                        <span class="material-symbols-outlined" style="font-size:16px;">chat</span>
+                        Order
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 8: Henna Kit -->
+            <div class="product-card" data-category="gifts" data-name="Henna Gift Kit" data-price="22.00">
+                <a class="product-card-link" href="product.html?id=8&name=Henna+Gift+Kit&price=22.00">
+                    <div class="product-img">
+                        <img alt="Henna Gift Kit" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXbuyiz6qSjq4JiS1cVXvwPkittuVvs-a3YgpdIuW_MRthNtIeQLQr9VlHRHN6kvt6_ZWbZwRJVrhyCRIblXHRZ00M6RMGr-_zJdE_tctHoGUDOZ5Yvs5g1pyOwp6pw1XSLA-Xg4pm_dP-Dg1-H5jML1pUXf08dvRiLdgHRfhGFCNgF0X-V2QK1ivrD7gVW2zrc1lQEFgXGwngn1fqI4vyiz_bA17Q8zMyRXZx3G_qdmxovr45qsXpJ-QLN0bCsQxjCdJzvHDWEXo"/>
+                    </div>
+                </a>
+                <div class="product-body">
+                    <a class="product-card-link" href="product.html?id=8&name=Henna+Gift+Kit&price=22.00">
+                        <div class="product-name">Henna Gift Kit</div>
+                        <div class="product-price">$22.00</div>
+                    </a>
+                    <a class="product-order-btn" href="https://wa.me/1234567890?text=Hello!%20I'd%20like%20to%20order%20a%20Henna%20Gift%20Kit%20(%2422.00)" target="_blank">
+                        <span class="material-symbols-outlined" style="font-size:16px;">chat</span>
+                        Order
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="search-overlay" onclick="if(event.target===this)closeSearch()">
+        <div class="search-box">
+            <div class="search-input-wrap">
+                <span class="material-symbols-outlined" style="color:var(--outline-variant);">search</span>
+                <input type="text" id="search-input" placeholder="Search products..." oninput="doSearch(this.value)"/>
+                <button class="search-close" onclick="closeSearch()">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav" id="bottom-nav">
+        <a class="nav-item active" href="storefront.html">
+            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">dashboard</span>
+            <span class="nav-label">Store</span>
+        </a>
+        <a class="nav-item" href="orders.html">
+            <span class="material-symbols-outlined">receipt_long</span>
+            <span class="nav-label">Orders</span>
+        </a>
+        <a class="nav-item" href="dashboard.html">
+            <span class="material-symbols-outlined">inventory_2</span>
+            <span class="nav-label">Products</span>
+        </a>
+        <a class="nav-item" href="settings.html">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="nav-label">Settings</span>
+        </a>
+    </nav>
+
+    <script>
+        // Category filter
+        function filterProducts(category, btn) {
+            document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.style.display = (category === 'all' || card.dataset.category === category) ? '' : 'none';
+            });
+        }
+
+        // Search
+        const products = [
+            { name: 'Somali Halwa', price: '$12.00', href: 'product.html?id=1&name=Somali+Halwa&price=12.00', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAlDJl4UrH4pfS-eUtgKeExzRfSMZwbXS1aw4uszc8KSeMcjkAEyEYoonH-zQH3-svvFmb-NjAhpdOxR0q2mPvFtplZgSd4jwdO2LtPwtnb0qSWvW8TCPtFfn6ROwH-fHk_EKhg8VEMLTwkRGnDX6E4-_mclL6we3by3sB_YPTQ3t4Y4ePdUyFZX1h1JfHvDuZYP_Jd3tjYBNJBq6zMDEa8iXJsMTc5wvHlMTp7Yh2JefMUkVeeQghIr53VGa0XHTOoQYEQNN8iHsc' },
+            { name: 'Buskut Cookies', price: '$8.00', href: 'product.html?id=2&name=Buskut+Cookies&price=8.00', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBgr6t7hC19Px5kH6njz3HRa0E5NFDxc4taFdcTacDi3gPf8AbqglcWcDSK8ZZPRO6-trWLumcoH_av_PwyL5rwddEc4HdWALp_MGRUvs6_Dx6j8WX5A-HhTWmt4eabFsbq4SSU18mER0wx2iGAZteWsZ-MlXNnYxvJPUIpJp3JgRdn9_eZ1MJa4iQ2ey1mhIcltpXqpU2P5yiHCMs2mqpXGRishgH368G61cPEfc0rX1ZwxuGYv2w6ehxRalttCD3rS7_DSDPMaJU' },
+            { name: 'Dirac Gift Set', price: '$45.00', href: 'product.html?id=3&name=Dirac+Gift+Set&price=45.00', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAWQR-gZs_kuEoWxHZZFhRpL_y6bgQZDPW3jFGXf3stvc0jLwrkx5JVZ4kmQdO9m62oyIQRmrGDUzCicrG0VgWZzcbLR9IZpyylwY-6q8Yn1HvkYQlWRs7DoBq8SP6vtNBCFOJP6DeP2ULK-D3AxqNAMMjK7iGHhf3CnU1aNzehs6yUNdCaT0n2qAsMh-xlzJYojOz5PqNoVHN1zq4-EoOn9z-dnMv0a8FOpk9uBqIKniGYaj4jg8Jv0nGI0S77L_kN7hxFu-73h9E' },
+            { name: 'Garbasaar Dress', price: '$65.00', href: 'product.html?id=4&name=Garbasaar+Dress&price=65.00', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB7XQF0di4maSQXxaJJTuPZS7ZJyWcM94ALPIeh_TMPgFIOJBDFxRKqhkuAoyRLxFfoIHvK3_PdGAu4znSq0QcTvOjHMHuQxx2u8gjwe_reAism6T6HFpBR9OqRycejbu2E-_2GM6odNhJpuzWtjvUEC5BhN_P1Tq7jPyQt39FaJDaUAXx5AzMaGOvq675VHOktu7TRXTkPqTXFplYwWsZEACteQIcxrei3hCRn135STq7_w6Fzqyk_821Y7GjuRL9zGeKsyOhnWWI' },
+            { name: 'Wireless Earbuds', price: '$29.00', href: 'product.html?id=5&name=Wireless+Earbuds&price=29.00', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCZedesteVvwyO6ogHs2R_dM1qO7f64pgA5aOAj65iQAkqtrxa_q0s5e651bPGvpcxWnTuGXMI8NEf3Kqo5JZolkvM_yMNHwjbioHUhT0xhboaaHs1wxFDXNA1lRLB2rylPAClUHjJQGV3Unn_GmRC5wqUFnZ-RYq-1iZHTWxilQEjZ2LvwEGlXekfMipiD35Gkb5soTWZ4LRIjrvO8NdRdbvSA5nXQp4H44D0vXMZtiDxuYTsL_QIf_47qAOBXjfJxVT-IfoVkORk' },
+            { name: 'Luxury Uunsi', price: '$18.00', href: 'product.html?id=6&name=Luxury+Uunsi&price=18.00', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDeFi1tLBwcwU2Hw_NvuMZnUzvp0DBlKNnAiPuEs9Azlt6TCYwsnR9Nfqsld2wyoLM2M-rjhbxKvgY5SkSs6B9OQa9O3ujXgkwBtFZNzzDByOlfMs9le6Y3g2sjcv749mLqyGfMD2O9cgk2cPyeg3FTvSqaNZNPI52AEBNQBujL-vhUn27C2m6NINcZDFme53kbOY--SVIAyTNv-N_7sdJeNUshtXQlkAwDytWGnee3Vuck1myxU5AMm6Spe3i_HB97k4y7evJqWU8' },
+            { name: 'Designer Phone Case', price: '$15.00', href: 'product.html?id=7&name=Designer+Phone+Case&price=15.00', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAe6AshoCdxf3z7dS2OoZ-q8O3RtujsllctcdurDdFZaj7zNt1yJYC7Yyw986U_WTHTK8rBSgMD7HEtYIXS2Cc2Y7zkG_xsmZzLkdDJ2AO7pqicjtVaNdaideb_cHYXhuxN9ZIZNo-qyiIsZxVGO2PrNppRjy7I-VOeOX1TZebPyIHOl2wfk4FBt9GSta3DZadhjIJIbFThG66TFPYLDMeNbVQ_-NA8WyjKwvi2mkVs6JRNxUfecGsTp21BDEsGgAIZ_KPVH2KEJ6o' },
+            { name: 'Henna Gift Kit', price: '$22.00', href: 'product.html?id=8&name=Henna+Gift+Kit&price=22.00', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBXbuyiz6qSjq4JiS1cVXvwPkittuVvs-a3YgpdIuW_MRthNtIeQLQr9VlHRHN6kvt6_ZWbZwRJVrhyCRIblXHRZ00M6RMGr-_zJdE_tctHoGUDOZ5Yvs5g1pyOwp6pw1XSLA-Xg4pm_dP-Dg1-H5jML1pUXf08dvRiLdgHRfhGFCNgF0X-V2QK1ivrD7gVW2zrc1lQEFgXGwngn1fqI4vyiz_bA17Q8zMyRXZx3G_qdmxovr45qsXpJ-QLN0bCsQxjCdJzvHDWEXo' }
+        ];
+
+        function openSearch() {
+            document.getElementById('search-overlay').classList.add('open');
+            setTimeout(() => document.getElementById('search-input').focus(), 100);
+        }
+
+        function closeSearch() {
+            document.getElementById('search-overlay').classList.remove('open');
+            document.getElementById('search-input').value = '';
+            document.getElementById('search-results').innerHTML = '';
+        }
+
+        function doSearch(query) {
+            const results = document.getElementById('search-results');
+            if (!query.trim()) { results.innerHTML = ''; return; }
+            const matches = products.filter(p => p.name.toLowerCase().includes(query.toLowerCase()));
+            if (matches.length === 0) {
+                results.innerHTML = '<p style="padding:16px;text-align:center;color:var(--on-surface-variant);font-size:14px;">No products found</p>';
+                return;
+            }
+            results.innerHTML = matches.map(p =>
+                '<a class="search-result-item" href="' + p.href + '">' +
+                '<div class="search-result-img"><img src="' + p.img + '" alt="' + p.name + '"/></div>' +
+                '<div><div class="search-result-name">' + p.name + '</div>' +
+                '<div class="search-result-price">' + p.price + '</div></div></a>'
+            ).join('');
+        }
+
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
+    </script>
+</body>
+</html>

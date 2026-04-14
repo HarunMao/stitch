@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Stitch — Orders</title>
+    <meta name="description" content="Track and manage your WhatsApp store orders."/>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        :root {
+            --primary: #0050cb;
+            --primary-container: #0066ff;
+            --on-primary: #ffffff;
+            --background: #f7f9fc;
+            --surface-container-low: #f2f4f7;
+            --surface-container-lowest: #ffffff;
+            --surface-container-high: #e6e8eb;
+            --surface-container-highest: #e0e3e6;
+            --on-surface: #191c1e;
+            --on-surface-variant: #424656;
+            --outline-variant: #c2c6d8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--on-surface);
+            min-height: 100dvh;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 100px;
+        }
+
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            height: 64px;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-brand a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .header-logo {
+            color: var(--primary);
+        }
+
+        .header-title {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--on-surface-variant);
+            padding: 4px;
+            transition: opacity 0.2s;
+        }
+
+        .header-actions button:hover { opacity: 0.7; }
+
+        /* Main */
+        main {
+            padding: 88px 24px 32px;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .page-desc {
+            color: var(--on-surface-variant);
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        /* Filter Chips */
+        .filter-chips {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .filter-chips::-webkit-scrollbar { display: none; }
+
+        .chip {
+            white-space: nowrap;
+            padding: 10px 20px;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--surface-container-highest);
+            color: var(--on-surface-variant);
+        }
+
+        .chip:hover { background: var(--surface-container-high); }
+
+        .chip.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Order Cards */
+        .order-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .order-card {
+            background: var(--surface-container-lowest);
+            border-radius: 16px;
+            padding: 20px;
+            transition: transform 0.2s;
+        }
+
+        .order-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .order-id {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .order-time {
+            font-size: 12px;
+            color: var(--on-surface-variant);
+            margin-top: 2px;
+        }
+
+        .order-status {
+            padding: 5px 14px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .status-pending {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .status-confirmed {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .status-shipped {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .status-delivered {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .order-items {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .order-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .order-item-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: var(--surface-container-high);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--on-surface-variant);
+        }
+
+        .order-item-info {
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        .order-item-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .order-item-qty {
+            font-size: 12px;
+            color: var(--on-surface-variant);
+        }
+
+        .order-item-price {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--primary);
+        }
+
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 14px;
+            border-top: 1px solid rgba(194, 198, 216, 0.15);
+        }
+
+        .order-total {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+        }
+
+        .order-total span {
+            color: var(--on-surface-variant);
+            font-weight: 400;
+            font-size: 12px;
+        }
+
+        .order-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .order-action:hover { transform: scale(1.02); }
+        .order-action:active { transform: scale(0.97); }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--surface-container-low);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .empty-icon .material-symbols-outlined {
+            font-size: 36px;
+            color: var(--outline-variant);
+        }
+
+        .empty-state h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+            color: var(--on-surface-variant);
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 8px 16px 24px;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px 24px 0 0;
+            z-index: 50;
+            box-shadow: 0 -4px 24px rgba(25, 28, 30, 0.04);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--on-surface-variant);
+            transition: all 0.2s;
+            gap: 2px;
+        }
+
+        .nav-item:active { transform: scale(0.9); }
+
+        .nav-item.active {
+            background: rgba(0, 80, 203, 0.08);
+            color: var(--primary);
+        }
+
+        .nav-item span.nav-label {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .order-card {
+            animation: fadeUp 0.4s ease-out both;
+        }
+
+        .order-card:nth-child(2) { animation-delay: 0.05s; }
+        .order-card:nth-child(3) { animation-delay: 0.1s; }
+        .order-card:nth-child(4) { animation-delay: 0.15s; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="top-header">
+        <div class="header-brand">
+            <a href="index.html">
+                <span class="material-symbols-outlined header-logo" style="font-variation-settings:'FILL' 1;">storefront</span>
+                <span class="header-title">Stitch</span>
+            </a>
+        </div>
+        <div class="header-actions">
+            <button onclick="location.href='storefront.html'" title="Preview Store">
+                <span class="material-symbols-outlined">visibility</span>
+            </button>
+            <button onclick="location.href='settings.html'" title="Account">
+                <span class="material-symbols-outlined">account_circle</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <h1 class="page-title">Orders</h1>
+        <p class="page-desc">Track conversations and orders from WhatsApp.</p>
+
+        <!-- Filter -->
+        <div class="filter-chips">
+            <button class="chip active" onclick="filterOrders('all', this)">All</button>
+            <button class="chip" onclick="filterOrders('pending', this)">Pending</button>
+            <button class="chip" onclick="filterOrders('confirmed', this)">Confirmed</button>
+            <button class="chip" onclick="filterOrders('shipped', this)">Shipped</button>
+            <button class="chip" onclick="filterOrders('delivered', this)">Delivered</button>
+        </div>
+
+        <!-- Orders -->
+        <div class="order-list" id="order-list">
+            <!-- Order 1 -->
+            <div class="order-card" data-status="pending">
+                <div class="order-header">
+                    <div>
+                        <div class="order-id">#STH-001</div>
+                        <div class="order-time">Today, 2:34 PM</div>
+                    </div>
+                    <span class="order-status status-pending">Pending</span>
+                </div>
+                <div class="order-items">
+                    <div class="order-item">
+                        <div class="order-item-img">
+                            <span class="material-symbols-outlined" style="font-size:20px;">local_fire_department</span>
+                        </div>
+                        <div class="order-item-info">
+                            <div class="order-item-name">Pure Frankincense</div>
+                            <div class="order-item-qty">Qty: 2</div>
+                        </div>
+                        <div class="order-item-price">$48.00</div>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <div class="order-total"><span>Total </span>$48.00</div>
+                    <a class="order-action" href="https://wa.me/1234567890?text=Hi!%20Regarding%20order%20%23STH-001" target="_blank">
+                        <span class="material-symbols-outlined" style="font-size:16px;">chat</span>
+                        Reply
+                    </a>
+                </div>
+            </div>
+
+            <!-- Order 2 -->
+            <div class="order-card" data-status="confirmed">
+                <div class="order-header">
+                    <div>
+                        <div class="order-id">#STH-002</div>
+                        <div class="order-time">Yesterday, 11:20 AM</div>
+                    </div>
+                    <span class="order-status status-confirmed">Confirmed</span>
+                </div>
+                <div class="order-items">
+                    <div class="order-item">
+                        <div class="order-item-img">
+                            <span class="material-symbols-outlined" style="font-size:20px;">coffee</span>
+                        </div>
+                        <div class="order-item-info">
+                            <div class="order-item-name">Spiced Coffee</div>
+                            <div class="order-item-qty">Qty: 1</div>
+                        </div>
+                        <div class="order-item-price">$18.00</div>
+                    </div>
+                    <div class="order-item">
+                        <div class="order-item-img">
+                            <span class="material-symbols-outlined" style="font-size:20px;">spa</span>
+                        </div>
+                        <div class="order-item-info">
+                            <div class="order-item-name">Luxury Uunsi</div>
+                            <div class="order-item-qty">Qty: 1</div>
+                        </div>
+                        <div class="order-item-price">$42.00</div>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <div class="order-total"><span>Total </span>$60.00</div>
+                    <a class="order-action" href="https://wa.me/1234567890?text=Hi!%20Regarding%20order%20%23STH-002" target="_blank">
+                        <span class="material-symbols-outlined" style="font-size:16px;">chat</span>
+                        Reply
+                    </a>
+                </div>
+            </div>
+
+            <!-- Order 3 -->
+            <div class="order-card" data-status="shipped">
+                <div class="order-header">
+                    <div>
+                        <div class="order-id">#STH-003</div>
+                        <div class="order-time">Apr 11, 4:15 PM</div>
+                    </div>
+                    <span class="order-status status-shipped">Shipped</span>
+                </div>
+                <div class="order-items">
+                    <div class="order-item">
+                        <div class="order-item-img">
+                            <span class="material-symbols-outlined" style="font-size:20px;">shopping_basket</span>
+                        </div>
+                        <div class="order-item-info">
+                            <div class="order-item-name">Handwoven Basket</div>
+                            <div class="order-item-qty">Qty: 3</div>
+                        </div>
+                        <div class="order-item-price">$84.00</div>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <div class="order-total"><span>Total </span>$84.00</div>
+                    <a class="order-action" href="https://wa.me/1234567890?text=Hi!%20Regarding%20order%20%23STH-003" target="_blank">
+                        <span class="material-symbols-outlined" style="font-size:16px;">chat</span>
+                        Reply
+                    </a>
+                </div>
+            </div>
+
+            <!-- Order 4 -->
+            <div class="order-card" data-status="delivered">
+                <div class="order-header">
+                    <div>
+                        <div class="order-id">#STH-004</div>
+                        <div class="order-time">Apr 9, 9:00 AM</div>
+                    </div>
+                    <span class="order-status status-delivered">Delivered</span>
+                </div>
+                <div class="order-items">
+                    <div class="order-item">
+                        <div class="order-item-img">
+                            <span class="material-symbols-outlined" style="font-size:20px;">water_drop</span>
+                        </div>
+                        <div class="order-item-info">
+                            <div class="order-item-name">Cold Pressed Oil</div>
+                            <div class="order-item-qty">Qty: 2</div>
+                        </div>
+                        <div class="order-item-price">$30.00</div>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <div class="order-total"><span>Total </span>$30.00</div>
+                    <a class="order-action" href="https://wa.me/1234567890?text=Hi!%20Regarding%20order%20%23STH-004" target="_blank">
+                        <span class="material-symbols-outlined" style="font-size:16px;">chat</span>
+                        Reply
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav" id="bottom-nav">
+        <a class="nav-item" href="storefront.html">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="nav-label">Store</span>
+        </a>
+        <a class="nav-item active" href="orders.html">
+            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">receipt_long</span>
+            <span class="nav-label">Orders</span>
+        </a>
+        <a class="nav-item" href="dashboard.html">
+            <span class="material-symbols-outlined">inventory_2</span>
+            <span class="nav-label">Products</span>
+        </a>
+        <a class="nav-item" href="settings.html">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="nav-label">Settings</span>
+        </a>
+    </nav>
+
+    <script>
+        function filterOrders(status, btn) {
+            // Update chips
+            document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Filter cards
+            document.querySelectorAll('.order-card').forEach(card => {
+                if (status === 'all' || card.dataset.status === status) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

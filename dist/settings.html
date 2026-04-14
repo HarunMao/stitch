@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Stitch — Settings</title>
+    <meta name="description" content="Configure your Stitch store settings."/>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        :root {
+            --primary: #0050cb;
+            --primary-container: #0066ff;
+            --on-primary: #ffffff;
+            --background: #f7f9fc;
+            --surface-container-low: #f2f4f7;
+            --surface-container-lowest: #ffffff;
+            --surface-container-high: #e6e8eb;
+            --surface-container-highest: #e0e3e6;
+            --on-surface: #191c1e;
+            --on-surface-variant: #424656;
+            --outline-variant: #c2c6d8;
+            --error: #ba1a1a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--on-surface);
+            min-height: 100dvh;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 100px;
+        }
+
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            height: 64px;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .header-brand a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .header-logo { color: var(--primary); }
+
+        .header-title {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        /* Main */
+        main {
+            padding: 88px 24px 32px;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 32px;
+        }
+
+        /* Sections */
+        .settings-section {
+            margin-bottom: 32px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--on-surface-variant);
+            margin-bottom: 12px;
+            padding-left: 4px;
+        }
+
+        .settings-card {
+            background: var(--surface-container-lowest);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .settings-item {
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .settings-item:hover { background: rgba(0,0,0,0.02); }
+
+        .settings-item + .settings-item {
+            border-top: 1px solid rgba(194, 198, 216, 0.12);
+        }
+
+        .settings-item-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(0, 80, 203, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .settings-item-content {
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        .settings-item-title {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .settings-item-desc {
+            font-size: 12px;
+            color: var(--on-surface-variant);
+            margin-top: 2px;
+        }
+
+        .settings-item-value {
+            font-size: 13px;
+            color: var(--on-surface-variant);
+            font-weight: 500;
+        }
+
+        .settings-item .material-symbols-outlined.chevron {
+            font-size: 20px;
+            color: var(--outline-variant);
+        }
+
+        /* Toggle */
+        .toggle {
+            position: relative;
+            width: 48px;
+            height: 28px;
+            flex-shrink: 0;
+        }
+
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--surface-container-highest);
+            border-radius: 9999px;
+            transition: background 0.3s;
+        }
+
+        .toggle-slider::before {
+            content: '';
+            position: absolute;
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+        }
+
+        .toggle input:checked + .toggle-slider {
+            background: var(--primary);
+        }
+
+        .toggle input:checked + .toggle-slider::before {
+            transform: translateX(20px);
+        }
+
+        /* Input Field */
+        .inline-input {
+            background: var(--surface-container-low);
+            border: none;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: var(--on-surface);
+            width: 160px;
+            text-align: right;
+            outline: none;
+            transition: box-shadow 0.2s;
+        }
+
+        .inline-input:focus {
+            box-shadow: inset 0 0 0 2px var(--primary);
+        }
+
+        /* Share Link */
+        .share-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-container));
+            border-radius: 16px;
+            padding: 24px;
+            color: white;
+            margin-bottom: 32px;
+        }
+
+        .share-card h3 {
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .share-card p {
+            font-size: 13px;
+            opacity: 0.8;
+            margin-bottom: 16px;
+        }
+
+        .share-url {
+            display: flex;
+            gap: 8px;
+        }
+
+        .share-url-box {
+            flex: 1;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(8px);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            color: white;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .share-copy-btn {
+            padding: 12px 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .share-copy-btn:hover { background: rgba(255,255,255,0.3); }
+        .share-copy-btn:active { transform: scale(0.97); }
+
+        /* Danger Zone */
+        .danger-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 16px;
+            border-radius: 14px;
+            background: rgba(186, 26, 26, 0.06);
+            border: none;
+            color: var(--error);
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .danger-btn:hover { background: rgba(186, 26, 26, 0.1); }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--on-surface);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 100;
+            opacity: 0;
+            transition: all 0.3s;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 8px 16px 24px;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px 24px 0 0;
+            z-index: 50;
+            box-shadow: 0 -4px 24px rgba(25, 28, 30, 0.04);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--on-surface-variant);
+            transition: all 0.2s;
+            gap: 2px;
+        }
+
+        .nav-item:active { transform: scale(0.9); }
+
+        .nav-item.active {
+            background: rgba(0, 80, 203, 0.08);
+            color: var(--primary);
+        }
+
+        .nav-item span.nav-label {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .settings-section {
+            animation: fadeUp 0.4s ease-out both;
+        }
+
+        .settings-section:nth-child(2) { animation-delay: 0.05s; }
+        .settings-section:nth-child(3) { animation-delay: 0.1s; }
+        .settings-section:nth-child(4) { animation-delay: 0.15s; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="top-header">
+        <div class="header-brand">
+            <a href="index.html">
+                <span class="material-symbols-outlined header-logo" style="font-variation-settings:'FILL' 1;">storefront</span>
+                <span class="header-title">Stitch</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <h1 class="page-title">Settings</h1>
+
+        <!-- Share Link -->
+        <div class="share-card" id="share-card">
+            <h3>Your Store Link</h3>
+            <p>Share this link with customers so they can browse your products.</p>
+            <div class="share-url">
+                <div class="share-url-box" id="store-url">stitch.store/somali-essentials</div>
+                <button class="share-copy-btn" onclick="copyLink()">
+                    <span class="material-symbols-outlined" style="font-size:18px;">content_copy</span>
+                    Copy
+                </button>
+            </div>
+        </div>
+
+        <!-- Store Info -->
+        <div class="settings-section">
+            <div class="section-label">Store Information</div>
+            <div class="settings-card">
+                <div class="settings-item" onclick="editField('store-name-input')">
+                    <div class="settings-item-icon">
+                        <span class="material-symbols-outlined">store</span>
+                    </div>
+                    <div class="settings-item-content">
+                        <div class="settings-item-title">Store Name</div>
+                        <div class="settings-item-desc">Displayed on your storefront</div>
+                    </div>
+                    <input class="inline-input" id="store-name-input" value="Somali Essentials" onfocus="this.select()"/>
+                </div>
+                <div class="settings-item" onclick="editField('whatsapp-input')">
+                    <div class="settings-item-icon">
+                        <span class="material-symbols-outlined">chat</span>
+                    </div>
+                    <div class="settings-item-content">
+                        <div class="settings-item-title">WhatsApp Number</div>
+                        <div class="settings-item-desc">Orders are sent here</div>
+                    </div>
+                    <input class="inline-input" id="whatsapp-input" value="+1 234 567 8900" onfocus="this.select()"/>
+                </div>
+                <div class="settings-item" onclick="editField('store-desc-input')">
+                    <div class="settings-item-icon">
+                        <span class="material-symbols-outlined">description</span>
+                    </div>
+                    <div class="settings-item-content">
+                        <div class="settings-item-title">Description</div>
+                        <div class="settings-item-desc">About your store</div>
+                    </div>
+                    <span class="material-symbols-outlined chevron">chevron_right</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Display -->
+        <div class="settings-section">
+            <div class="section-label">Display</div>
+            <div class="settings-card">
+                <div class="settings-item">
+                    <div class="settings-item-icon">
+                        <span class="material-symbols-outlined">attach_money</span>
+                    </div>
+                    <div class="settings-item-content">
+                        <div class="settings-item-title">Show Prices</div>
+                        <div class="settings-item-desc">Display product prices publicly</div>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="toggle-prices" checked onchange="saveSetting('show_prices', this.checked)"/>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="settings-item">
+                    <div class="settings-item-icon">
+                        <span class="material-symbols-outlined">public</span>
+                    </div>
+                    <div class="settings-item-content">
+                        <div class="settings-item-title">Public Catalog</div>
+                        <div class="settings-item-desc">Allow search engine indexing</div>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="toggle-public" onchange="saveSetting('public_catalog', this.checked)"/>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="settings-item">
+                    <div class="settings-item-icon">
+                        <span class="material-symbols-outlined">inventory_2</span>
+                    </div>
+                    <div class="settings-item-content">
+                        <div class="settings-item-title">Show Stock Count</div>
+                        <div class="settings-item-desc">Display available quantity</div>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="toggle-stock" checked onchange="saveSetting('show_stock', this.checked)"/>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="settings-section">
+            <div class="section-label">Notifications</div>
+            <div class="settings-card">
+                <div class="settings-item">
+                    <div class="settings-item-icon">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </div>
+                    <div class="settings-item-content">
+                        <div class="settings-item-title">Order Alerts</div>
+                        <div class="settings-item-desc">Get notified for new orders</div>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="toggle-alerts" checked onchange="saveSetting('order_alerts', this.checked)"/>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="settings-item">
+                    <div class="settings-item-icon">
+                        <span class="material-symbols-outlined">warning</span>
+                    </div>
+                    <div class="settings-item-content">
+                        <div class="settings-item-title">Low Stock Warnings</div>
+                        <div class="settings-item-desc">Alert when stock falls below 5</div>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="toggle-lowstock" onchange="saveSetting('low_stock_alerts', this.checked)"/>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account -->
+        <div class="settings-section">
+            <div class="section-label">Account</div>
+            <div class="settings-card">
+                <div class="settings-item" onclick="location.href='index.html'">
+                    <div class="settings-item-icon" style="background:rgba(186,26,26,0.06);">
+                        <span class="material-symbols-outlined" style="color:var(--error);">logout</span>
+                    </div>
+                    <div class="settings-item-content">
+                        <div class="settings-item-title" style="color:var(--error);">Log Out</div>
+                        <div class="settings-item-desc">Return to landing page</div>
+                    </div>
+                    <span class="material-symbols-outlined chevron">chevron_right</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">Saved!</div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav" id="bottom-nav">
+        <a class="nav-item" href="storefront.html">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="nav-label">Store</span>
+        </a>
+        <a class="nav-item" href="orders.html">
+            <span class="material-symbols-outlined">receipt_long</span>
+            <span class="nav-label">Orders</span>
+        </a>
+        <a class="nav-item" href="dashboard.html">
+            <span class="material-symbols-outlined">inventory_2</span>
+            <span class="nav-label">Products</span>
+        </a>
+        <a class="nav-item active" href="settings.html">
+            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">settings</span>
+            <span class="nav-label">Settings</span>
+        </a>
+    </nav>
+
+    <script>
+        // Load saved settings
+        function loadSettings() {
+            const name = localStorage.getItem('stitch_store_name');
+            if (name) document.getElementById('store-name-input').value = name;
+
+            const wa = localStorage.getItem('stitch_whatsapp');
+            if (wa) document.getElementById('whatsapp-input').value = wa;
+
+            const settings = JSON.parse(localStorage.getItem('stitch_settings') || '{}');
+            if (settings.show_prices !== undefined) document.getElementById('toggle-prices').checked = settings.show_prices;
+            if (settings.public_catalog !== undefined) document.getElementById('toggle-public').checked = settings.public_catalog;
+            if (settings.show_stock !== undefined) document.getElementById('toggle-stock').checked = settings.show_stock;
+            if (settings.order_alerts !== undefined) document.getElementById('toggle-alerts').checked = settings.order_alerts;
+            if (settings.low_stock_alerts !== undefined) document.getElementById('toggle-lowstock').checked = settings.low_stock_alerts;
+        }
+
+        function saveSetting(key, value) {
+            const settings = JSON.parse(localStorage.getItem('stitch_settings') || '{}');
+            settings[key] = value;
+            localStorage.setItem('stitch_settings', JSON.stringify(settings));
+            showToast('Saved!');
+        }
+
+        function editField(id) {
+            const input = document.getElementById(id);
+            if (input) input.focus();
+        }
+
+        // Save store name and whatsapp on blur
+        document.getElementById('store-name-input').addEventListener('blur', function() {
+            localStorage.setItem('stitch_store_name', this.value);
+            showToast('Store name updated');
+        });
+
+        document.getElementById('whatsapp-input').addEventListener('blur', function() {
+            localStorage.setItem('stitch_whatsapp', this.value);
+            showToast('WhatsApp number updated');
+        });
+
+        function copyLink() {
+            const url = document.getElementById('store-url').textContent;
+            navigator.clipboard.writeText('https://' + url).then(() => {
+                showToast('Link copied!');
+            }).catch(() => {
+                showToast('Link copied!');
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        loadSettings();
+    </script>
+</body>
+</html>
